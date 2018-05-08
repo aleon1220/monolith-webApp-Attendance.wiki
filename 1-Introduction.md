@@ -1,14 +1,12 @@
-1. 1.Introduction
-  1. 1.1Purpose and Motivation
+# 1. Introduction
 
+## 1.1 Purpose and Motivation
 The Attendance Webapp has been developed to replace the manual attendance system, thus making it more secure and reliable. The report presented here provides visibility into the complete software requirements along with the design decisions, architectural design and the steps followed to implement the Attendance system. This report gives the implementation details of a composite web service that uses orchestration across several web services to fulfil requests.
 
 ## 1.2 Scope
-
 Attendance System allows the lecturers and students to maintain the attendance records from their mobile devices. It allows the lecturer to maintain all essential details related to a course and associate students with them. It allows the lecturer to edit details and maintain the records easily.  It allows the students to login into the application and mark thein attendance in a given time.
 
 ## 1.3 User Characteristics
-
 The intended audience of this system are:
 
 1. Students
@@ -21,9 +19,9 @@ The users are assumed to have smart phones or access to the computer and Interne
 
 An initial brain-storming marked the commencement of the project. The Figure 1 represents current attendance sheet that was analyzed and the basic functionality required was recognized. Based on the analysis of the attendance sheet, a mind map, as represented in Figure 2, was created to understand how the same process could be automated and what services would be needed and how they could be called.
 
-| ![original attendance sheet](https://imgur.com/wnlON03.png)      |![first draft](https://imgur.com/HGKuEUQ.jpg)      |
-| ------------- |:-------------:| -----:|
-|  _Figure 1: Attendance Sheet | Figure2: Mind Map of the concept_      |
+| ![original attendance sheet](https://imgur.com/wnlON03.png)|![first draft](https://imgur.com/HGKuEUQ.jpg) |
+| :-----: |:-----:|
+|  _Figure 1: Attendance Sheet | Figure2: Mind Map of the concept_ |
 
 The next step taken was to determine the platform to be used to develop this project. It was unanimously decided to use Visual Studio Online and Scrum methodology was used to plan how to manage the work items. As an initial step, all the team members identified the different user stories that would be addressed in this project. Of all the identified user stories, the ones that were most relevant to the project were identified. Depending on the timeframe, the set of user stories were categorized in 3 iterations as can be seen in Figure 3.
 
