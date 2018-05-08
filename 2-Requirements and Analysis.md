@@ -17,6 +17,7 @@ Based on the current system, the requirements were identified and recorded in th
 To be able to effectively describe the set of actions that need to be performed by the automated system, the Use case diagrams were created using draw.io. This helped in describing the set of actions that the system should perform in collaboration with the external users of the system. Figure 6 represents the first cut of the problem domain.
 
 ![UseCases](images/2018/05/usecases.png)
+
 _Figure 6:  The first cut of the problem domain_
 
 ## 2.4 Use Case Model
