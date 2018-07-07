@@ -9,3 +9,5 @@ Mulesoft repo:
 
 J2EE Repo:
 [GitHub Repository for Web App](https://github.com/aleon1220/multi-cloud-AttendWebApp)
+
+![integration 2 AWS](https://imgur.com/cbgLjt3.jpg)
