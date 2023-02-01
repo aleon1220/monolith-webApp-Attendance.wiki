@@ -2,7 +2,7 @@
 
 ## 2.1 Existing System
 
-The current system of attendance maintenance involves marking the attendance manually. The administrative officer generates an attendance sheet as a hardcopy and hands it to lecturer. The lecturer produces this sheet during the lecture hour and it is passed around the class to be signed manually by the students present in the class. The lecturer at the end of the session collects this sheet and hands it over to the administrative officer. This functionality has been depicted in Figure 5.
+The current system of class attendance is manual. The administrative officer print a sheet, the sheets are distributed in the classrooms. The lecturer takes the sheet during each class and passes it around for the students to fill it in and sign it. The process is shown in Figure 5.
 
 ![SystemOverview](images/2018/05/systemoverview.png)
 
