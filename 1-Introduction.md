@@ -1,7 +1,9 @@
 # 1. Introduction
 
 ## 1.1 Purpose and Motivation
-The Attendance Webapp has been developed to replace the manual attendance system, thus making it more secure and reliable. The report presented here provides visibility into the complete software requirements along with the design decisions, architectural design and the steps followed to implement the Attendance system. This report gives the implementation details of a composite web service that uses orchestration across several web services to fulfil requests.
+The Attendance Webapp has been developed to replace the manual attendance system, making it more secure and reliable. This wiki describes the system. Includes the complete software requirements, design decisions, architectural design and the steps followed to implement the Class Attendance system.
+
+This wiki is based on a class final project for the Masters degree of Service oriented computing in Auckland University of technology AUT. The report gives the implementation details of a composite web service that uses orchestration across several web services to mark the class attendance.
 
 ## 1.2 Scope
 Attendance System allows the lecturers and students to maintain the attendance records from their mobile devices. It allows the lecturer to maintain all essential details related to a course and associate students with them. It allows the lecturer to edit details and maintain the records easily.  It allows the students to login into the application and mark thein attendance in a given time.
