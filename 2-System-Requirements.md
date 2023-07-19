@@ -30,7 +30,7 @@ The proposed functionality of the system is represented using the use case model
 4. Are there any external systems that the proposed system needs to interact with?
 5. How do the entities identified interact internally?
 
-![SystemUseCases](images/2018/05/systemusecases.png)
+![SystemUseCases](images/2023/07/Usecases.png)
 _Figure 7: Use case model for the proposed system_
 
 ## 2.5 Class Diagram for the Business Context of Problem
