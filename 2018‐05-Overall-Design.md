@@ -27,183 +27,102 @@ POST - [https://v7uvize1nc.execute-api.us-east-1.amazonaws.com/dev/attendance](h
 
 #### Swagger Definition
 
-```
+```yml
 ---
-swagger: &quot;2.0&quot;
+swagger: 2.0
 
 info:
+  version: "2017-09-04T07:10:30Z"
+  title: "dev-attendance-microservice"
 
-  version: &quot;2017-09-04T07:10:30Z&quot;
-
-  title: &quot;dev-attendance-microservice&quot;
-
-host: &quot;v7uvize1nc.execute-api.us-east-1.amazonaws.com&quot;
-
-basePath: &quot;/dev&quot;
-
+host: "v7uvize1nc.execute-api.us-east-1.amazonaws.com"
+basePath: "/dev"
 schemes:
-
-- &quot;https&quot;
-
+  - "https"
 paths:
-
   /attendance:
-
     get:
-
       produces:
-
-      - &quot;application/json&quot;
-
+        - "application/json"
       responses:
-
         200:
-
-          description: &quot;200 response&quot;
-
+          description: "200 response"
           schema:
-
-            $ref: &quot;#/definitions/Attendees&quot;
-
+            $ref: "#/definitions/Attendees"
       security:
-
-      - 1\_0Hd1KoM5a: []
-
+        - 1_0Hd1KoM5a: []
     post:
-
       consumes:
-
-      - &quot;application/json&quot;
-
+        - "application/json"
       produces:
-
-      - &quot;application/json&quot;
-
+        - "application/json"
       parameters:
-
-      - in: &quot;body&quot;
-
-        name: &quot;Attendance&quot;
-
-        required: true
-
-        schema:
-
-          $ref: &quot;#/definitions/Attendance&quot;
-
-      responses:
-
-        201:
-
-          description: &quot;201 response&quot;
-
+        - in: "body"
+          name: "Attendance"
+          required: true
           schema:
-
-            $ref: &quot;#/definitions/Attendance&quot;
-
-      security:
-
-      - 1\_0Hd1KoM5a: []
-
-    options:
-
-      consumes:
-
-      - &quot;application/json&quot;
-
-      produces:
-
-      - &quot;application/json&quot;
-
+            $ref: "#/definitions/Attendance"
       responses:
-
+        201:
+          description: "201 response"
+          schema:
+            $ref: "#/definitions/Attendance"
+      security:
+        - 1_0Hd1KoM5a: []
+    options:
+      consumes:
+        - "application/json"
+      produces:
+        - "application/json"
+      responses:
         200:
-
-          description: &quot;200 response&quot;
-
+          description: "200 response"
           headers:
-
             Access-Control-Allow-Origin:
-
-              type: &quot;string&quot;
-
+              type: "string"
             Access-Control-Allow-Methods:
-
-              type: &quot;string&quot;
-
+              type: "string"
             Access-Control-Allow-Credentials:
-
-              type: &quot;string&quot;
-
+              type: "string"
             Access-Control-Allow-Headers:
-
-              type: &quot;string&quot;
+              type: "string"
 
 securityDefinitions:
-
-  1\_0Hd1KoM5a:
-
-    type: &quot;apiKey&quot;
-
-    name: &quot;Authorization&quot;
-
-    in: &quot;header&quot;
-
-    x-amazon-apigateway-authtype: &quot;cognito\_user\_pools&quot;
+  1_0Hd1KoM5a:
+    type: "apiKey"
+    name: "Authorization"
+    in: "header"
+    x-amazon-apigateway-authtype: "cognito_user_pools"
 
 definitions:
-
   Attendance:
-
-    type: &quot;object&quot;
-
+    type: "object"
     properties:
-
       studentId:
-
-        type: &quot;string&quot;
-
-        description: &quot;A unique student identifier.&quot;
-
+        type: "string"
+        description: "A unique student identifier."
       createdAt:
-
-        type: &quot;string&quot;
-
-        format: &quot;date-time&quot;
-
-        description: &quot;Record creation date (read only).&quot;
-
+        type: "string"
+        format: "date-time"
+        description: "Record creation date (read only)."
       classDate:
-
-        type: &quot;string&quot;
-
-        format: &quot;date-time&quot;
-
-        description: &quot;Class date date (read only).&quot;
-
+        type: "string"
+        format: "date-time"
+        description: "Class date date (read only)."
       paperId:
-
-        type: &quot;string&quot;
-
-        description: &quot;A unique paper identifier.&quot;
-
+        type: "string"
+        description: "A unique paper identifier."
       status:
-
-        type: &quot;string&quot;
-
-        description: &quot;Status of the user - present|absent.&quot;
-
-    title: &quot;Attendance&quot;
+        type: "string"
+        description: "Status of the user - present|absent."
+    title: "Attendance"
 
   Attendees:
-
-    title: &quot;Attendees&quot;
-
-    type: &quot;array&quot;
-
+    title: "Attendees"
+    type: "array"
     items:
+      $ref: "#/definitions/Attendance"
 
-      $ref: &quot;#/definitions/Attendance&quot;
 ```
 
 #### Sample Payloads
