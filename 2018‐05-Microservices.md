@@ -8,7 +8,6 @@ The Attendance Microservice allows a user to register whether they will be prese
 
 POST - 
 - [https://v7uvize1nc.execute-api.us-east-1.amazonaws.com/dev/attendance](https://v7uvize1nc.execute-api.us-east-1.amazonaws.com/dev/attendance) 
-- [](https://v7uvize1nc.execute-api.us-east-1.amazonaws.com/dev/attendance) 
 
 GET - 
 - [https://v7uvize1nc.execute-api.us-east-1.amazonaws.com/dev/attendance](https://v7uvize1nc.execute-api.us-east-1.amazonaws.com/dev/attendance)
@@ -121,9 +120,7 @@ N.B. call the Composite Service addAttendance function to register your attendan
 - HTTP POST
 - HTTP GET
 
-```
 Header Authorization:&lt;IdToken&gt;
-```
 
 #### List all attendances (filter parameters studentId=? and/or paperId=?)
 
@@ -131,7 +128,7 @@ Header Authorization:&lt;IdToken&gt;
 
 _Figure 14: validation for student registration_
 
- The add paper orchestration allows an administrator to add a new course to the system, checking that the lecturer and room Id&#39;s passed are valid Id&#39;s in the system before creating the paper.
+The add paper orchestration allows an administrator to add a new course to the system, checking that the lecturer and room Id&#39;s passed are valid Id&#39;s in the system before creating the paper.
 
 ![AddPaper](images/2018/05/addpaper.png)
 
@@ -150,715 +147,367 @@ The signup form allows a user to register an identity and link it to their user 
 ##### _Figure17: Signup orchestration_
 
 #### Endpoint URI&#39;s
-* POST addAttendance [https://xgdeevdwh1.execute-api.us-east-1.amazonaws.com/addAttendance](https://xgdeevdwh1.execute-api.us-east-1.amazonaws.com/addAttendance)
-* POST addRegistration [https://xgdeevdwh1.execute-api.us-east-1.amazonaws.com/addRegistration](https://xgdeevdwh1.execute-api.us-east-1.amazonaws.com/addRegistration)
-* POST addPaper [https://xgdeevdwh1.execute-api.us-east-1.amazonaws.com/addPaper](https://xgdeevdwh1.execute-api.us-east-1.amazonaws.com/addPaper)
-* POST signup [https://xgdeevdwh1.execute-api.us-east-1.amazonaws.com/signup](https://xgdeevdwh1.execute-api.us-east-1.amazonaws.com/signup)
+- POST addAttendance [https://xgdeevdwh1.execute-api.us-east-1.amazonaws.com/addAttendance](https://xgdeevdwh1.execute-api.us-east-1.amazonaws.com/addAttendance)
+- POST addRegistration [https://xgdeevdwh1.execute-api.us-east-1.amazonaws.com/addRegistration](https://xgdeevdwh1.execute-api.us-east-1.amazonaws.com/addRegistration)
+- POST addPaper [https://xgdeevdwh1.execute-api.us-east-1.amazonaws.com/addPaper](https://xgdeevdwh1.execute-api.us-east-1.amazonaws.com/addPaper)
+- POST signup [https://xgdeevdwh1.execute-api.us-east-1.amazonaws.com/signup](https://xgdeevdwh1.execute-api.us-east-1.amazonaws.com/signup)
 
-#### Swagger Definition
+#### Composite Service Swagger Definition
 ```yaml
----
-swagger: &quot;2.0&quot;
+swagger: "2.0"
 
 info:
-  version: &quot;2017-09-02T10:54:01Z&quot;
-  title: &quot;dev-composite-service&quot;
+  version: "2017-09-02T10:54:01Z"
+  title: "dev-composite-service"
 
-host: &quot;xgdeevdwh1.execute-api.us-east-1.amazonaws.com&quot;
-
-basePath: &quot;/dev&quot;
+host: "xgdeevdwh1.execute-api.us-east-1.amazonaws.com"
+basePath: "/dev"
 
 schemes:
-
-- &quot;https&quot;
+  - "https"
 
 paths:
-
   /addAttendance:
-
     post:
-
       produces:
-
-      - &quot;application/json&quot;
-
+        - "application/json"
       responses:
-
         200:
-
-          description: &quot;200 response&quot;
-
+          description: "200 response"
           schema:
-
-            $ref: &quot;#/definitions/Empty&quot;
-
+            $ref: "#/definitions/Empty"
     options:
-
       consumes:
-
-      - &quot;application/json&quot;
-
+        - "application/json"
       produces:
-
-      - &quot;application/json&quot;
-
+        - "application/json"
       responses:
-
         200:
-
-          description: &quot;200 response&quot;
-
+          description: "200 response"
           schema:
-
-            $ref: &quot;#/definitions/Empty&quot;
-
+            $ref: "#/definitions/Empty"
           headers:
-
             Access-Control-Allow-Origin:
-
-              type: &quot;string&quot;
-
+              type: "string"
             Access-Control-Allow-Methods:
-
-              type: &quot;string&quot;
-
+              type: "string"
             Access-Control-Allow-Headers:
-
-              type: &quot;string&quot;
+              type: "string"
 
   /addPaper:
-
     post:
-
       produces:
-
-      - &quot;application/json&quot;
-
+        - "application/json"
       responses:
-
         200:
-
-          description: &quot;200 response&quot;
-
+          description: "200 response"
           schema:
-
-            $ref: &quot;#/definitions/Empty&quot;
-
-options:
-
+            $ref: "#/definitions/Empty"
+    options:
       consumes:
-
-      - &quot;application/json&quot;
-
+        - "application/json"
       produces:
-
-      - &quot;application/json&quot;
-
+        - "application/json"
       responses:
-
         200:
-
-          description: &quot;200 response&quot;
-
+          description: "200 response"
           schema:
-
-            $ref: &quot;#/definitions/Empty&quot;
-
+            $ref: "#/definitions/Empty"
           headers:
-
             Access-Control-Allow-Origin:
-
-              type: &quot;string&quot;
-
+              type: "string"
             Access-Control-Allow-Methods:
-
-              type: &quot;string&quot;
-
+              type: "string"
             Access-Control-Allow-Headers:
-
-              type: &quot;string&quot;
+              type: "string"
 
   /addRegistration:
-
     post:
-
       produces:
-
-      - &quot;application/json&quot;
-
+        - "application/json"
       responses:
-
         200:
-
-          description: &quot;200 response&quot;
-
+          description: "200 response"
           schema:
-
-            $ref: &quot;#/definitions/Empty&quot;
-
+            $ref: "#/definitions/Empty"
     options:
-
       consumes:
-
-      - &quot;application/json&quot;
-
+        - "application/json"
       produces:
-
-      - &quot;application/json&quot;
-
+        - "application/json"
       responses:
-
         200:
-
-          description: &quot;200 response&quot;
-
+          description: "200 response"
           schema:
-
-            $ref: &quot;#/definitions/Empty&quot;
-
+            $ref: "#/definitions/Empty"
           headers:
-
             Access-Control-Allow-Origin:
-
-              type: &quot;string&quot;
-
+              type: "string"
             Access-Control-Allow-Methods:
-
-              type: &quot;string&quot;
-
+              type: "string"
             Access-Control-Allow-Headers:
-
-              type: &quot;string&quot;
+              type: "string"
 
   /signup:
-
     post:
-
       produces:
-
-      - &quot;application/json&quot;
-
+        - "application/json"
       responses:
-
         200:
-
-          description: &quot;200 response&quot;
-
+          description: "200 response"
           schema:
-
-            $ref: &quot;#/definitions/Empty&quot;
+            $ref: "#/definitions/Empty"
 
 definitions:
-
   Empty:
-
-    type: &quot;object&quot;
-
-    title: &quot;Empty Schema&quot;
+    type: "object"
+    title: "Empty Schema"
 ```
-
-#### Sample Payloads
-
-Make sure header content-type is set to _application/json_.
-
-##### HTTP POST
-
-Header
-Authorization:&lt;IdToken&gt;
-
-#### Register attendance for a student
-```yml
-{
-
-&quot;studentId&quot;: &quot;246810&quot;,
-
-&quot;paperId&quot;: &quot;INFS808&quot;,
-
- &quot;status&quot;: &quot;present&quot;
-
-}
-```
-#### Publish a new paper/course
-```
-{
-
-&quot;id&quot;: &quot;INFS808&quot;,
-
-&quot;lecturerId&quot;: &quot;246810&quot;,
-
-&quot;name&quot;: &quot;A new course&quot;,
-
-&quot;stream&quot;: &quot;30&quot;,
-
-&quot;year&quot;: &quot;2017&quot;,
-
-&quot;room&quot;: &quot;WT201&quot;
-
-}
-```
-#### Register a student for a paper
-```
-{
-
-&quot;studentId&quot;: &quot;246810&quot;,
-
-&quot;paperId&quot;: &quot;INFS808&quot;
-
-}
-```
-#### User sign-up
-```
-{
-&quot;id&quot;: &quot;246810&quot;,
-
-&quot;password&quot;: &quot;Value12#&quot;,
-
-&quot;email&quot;: [jonathan.t@xtra.co.nz](mailto:jonathan.t@xtra.co.nz)
-
-}
-```
-### 4.2.2 Identity Microservice
+### 2 Identity Microservice
 The Identity Microservice allows a user to login/logout/signup to the Attendance application.
 
 #### Endpoint URI&#39;s
-* POST - [https://ctpoixww04.execute-api.us-east-1.amazonaws.com/dev/login](https://ctpoixww04.execute-api.us-east-1.amazonaws.com/dev/login) 
-* login[AWs API gateway Login](https://ctpoixww04.execute-api.us-east-1.amazonaws.com/dev/login) 
+POST - 
 
-POST - [https://ctpoixww04.execute-api.us-east-1.amazonaws.com/dev/identity](https://ctpoixww04.execute-api.us-east-1.amazonaws.com/dev/identity) 
-[](https://ctpoixww04.execute-api.us-east-1.amazonaws.com/dev/identity) 
-POST - [https://ctpoixww04.execute-api.us-east-1.amazonaws.com/dev/identity/{id}/group](https://ctpoixww04.execute-api.us-east-1.amazonaws.com/dev/identity/%7Bid%7D/group) 
-[](https://ctpoixww04.execute-api.us-east-1.amazonaws.com/dev/identity/%7Bid%7D/group) 
+- [https://ctpoixww04.execute-api.us-east-1.amazonaws.com/dev/login](https://ctpoixww04.execute-api.us-east-1.amazonaws.com/dev/login) 
+- login [AWs API gateway Login](https://ctpoixww04.execute-api.us-east-1.amazonaws.com/dev/login) 
+- [https://ctpoixww04.execute-api.us-east-1.amazonaws.com/dev/identity](https://ctpoixww04.execute-api.us-east-1.amazonaws.com/dev/identity) 
+- [https://ctpoixww04.execute-api.us-east-1.amazonaws.com/dev/identity/{id}/group](https://ctpoixww04.execute-api.us-east-1.amazonaws.com/dev/identity/%7Bid%7D/group) 
 
-GET - [https://ctpoixww04.execute-api.us-east-1.amazonaws.com/dev/session](https://ctpoixww04.execute-api.us-east-1.amazonaws.com/dev/session)
+GET 
+- [https://ctpoixww04.execute-api.us-east-1.amazonaws.com/dev/session](https://ctpoixww04.execute-api.us-east-1.amazonaws.com/dev/session)
 
-
-Swagger Definition
+Identity Swagger Definition
 
 ```yml
----swagger: &quot;2.0&quot;
+swagger: "2.0"
 
-info:  version: &quot;2017-09-01T22:11:06Z&quot;
+info:
+  version: "2017-09-01T22:11:06Z"
+  title: "dev-identity-microservice"
 
-title: &quot;dev-identity-microservice&quot;
-
-host: &quot;ctpoixww04.execute-api.us-east-1.amazonaws.com&quot;
-
-basePath: &quot;/dev&quot;
+host: "ctpoixww04.execute-api.us-east-1.amazonaws.com"
+basePath: "/dev"
 
 schemes:
-
-- &quot;https&quot;
+  - "https"
 
 paths:
-
   /identity:
-
     post:
-
       consumes:
-
-      - &quot;application/json&quot;
-
+        - "application/json"
       parameters:
-
-      - in: &quot;body&quot;
-
-        name: &quot;CreateIdentityRequest&quot;
-
-        required: true
-
-        schema:
-
-          $ref: &quot;#/definitions/CreateIdentityRequest&quot;
-
+        - in: "body"
+          name: "CreateIdentityRequest"
+          required: true
+          schema:
+            $ref: "#/definitions/CreateIdentityRequest"
       responses: {}
-
     options:
-
       consumes:
-
-      - &quot;application/json&quot;
-
+        - "application/json"
       produces:
-
-      - &quot;application/json&quot;
-
+        - "application/json"
       responses:
-
         200:
-
-          description: &quot;200 response&quot;
-
+          description: "200 response"
           headers:
-
             Access-Control-Allow-Origin:
-
-              type: &quot;string&quot;
-
+              type: "string"
             Access-Control-Allow-Methods:
-
-              type: &quot;string&quot;
-
+              type: "string"
             Access-Control-Allow-Credentials:
-
-              type: &quot;string&quot;
-
+              type: "string"
             Access-Control-Allow-Headers:
-
-              type: &quot;string&quot;
+              type: "string"
 
   /identity/{id}/group:
-
     post:
-
       consumes:
-
-      - &quot;application/json&quot;
-
+        - "application/json"
       parameters:
-
-      - in: &quot;body&quot;
-
-        name: &quot;AddIdentityToGroupRequest&quot;
-
-        required: true
-
-        schema:
-
-          $ref: &quot;#/definitions/AddIdentityToGroupRequest&quot;
-
+        - in: "body"
+          name: "AddIdentityToGroupRequest"
+          required: true
+          schema:
+            $ref: "#/definitions/AddIdentityToGroupRequest"
       responses: {}
-
     options:
-
       consumes:
-
-- &quot;application/json&quot;
-
+        - "application/json"
       produces:
-
-      - &quot;application/json&quot;
-
-     responses:
-
-        200:
-
-          description: &quot;200 response&quot;
-
-          headers:
-
-            Access-Control-Allow-Origin:
-
-              type: &quot;string&quot;
-
-            Access-Control-Allow-Methods:
-
-              type: &quot;string&quot;
-
-            Access-Control-Allow-Credentials:
-
-              type: &quot;string&quot;
-
-            Access-Control-Allow-Headers:
-
-/login:
-
-    post:
-
-      consumes:
-
-      - &quot;application/json&quot;
-
-      parameters:
-
-      - in: &quot;body&quot;
-
-        name: &quot;LoginRequest&quot;
-
-        required: true
-
-        schema:
-
-          $ref: &quot;#/definitions/LoginRequest&quot;
-
-      responses: {}
-
-    options:
-
-      consumes:
-
-      - &quot;application/json&quot;
-
-      produces:
-
-      - &quot;application/json&quot;
-
+        - "application/json"
       responses:
-
         200:
-
-          description: &quot;200 response&quot;
-
+          description: "200 response"
           headers:
-
             Access-Control-Allow-Origin:
-
-              type: &quot;string&quot;
-
+              type: "string"
             Access-Control-Allow-Methods:
-
-              type: &quot;string&quot;
-
+              type: "string"
             Access-Control-Allow-Credentials:
-
-              type: &quot;string&quot;
-
+              type: "string"
             Access-Control-Allow-Headers:
+              type: "string"
 
-              type: &quot;string&quot;
+  /login:
+    post:
+      consumes:
+        - "application/json"
+      parameters:
+        - in: "body"
+          name: "LoginRequest"
+          required: true
+          schema:
+            $ref: "#/definitions/LoginRequest"
+      responses: {}
+    options:
+      consumes:
+        - "application/json"
+      produces:
+        - "application/json"
+      responses:
+        200:
+          description: "200 response"
+          headers:
+            Access-Control-Allow-Origin:
+              type: "string"
+            Access-Control-Allow-Methods:
+              type: "string"
+            Access-Control-Allow-Credentials:
+              type: "string"
+            Access-Control-Allow-Headers:
+              type: "string"
 
   /session:
-
-   get:
-
+    get:
       produces:
-
-      - &quot;application/json&quot;
-
+        - "application/json"
       responses:
-
         200:
-
-          description: &quot;200 response&quot;
-
+          description: "200 response"
           schema:
-
-            $ref: &quot;#/definitions/Session&quot;
-
+            $ref: "#/definitions/Session"
       security:
-
-      - 1\_0Hd1KoM5a: []
-
+        - 1_0Hd1KoM5a: []
     options:
-
       consumes:
-
-      - &quot;application/json&quot;
-
+        - "application/json"
       produces:
-
-      - &quot;application/json&quot;
-
+        - "application/json"
       responses:
-
         200:
-
-          description: &quot;200 response&quot;
-
+          description: "200 response"
           headers:
-
-Access-Control-Allow-Origin:
-
-type: &quot;string&quot;
-
-Access-Control-Allow-Methods:
-
-type: &quot;string&quot;
-
-Access-Control-Allow-Credentials:
-
-type: &quot;string&quot;
-
- Access-Control-Allow-Headers:
-
-type: &quot;string&quot;
+            Access-Control-Allow-Origin:
+              type: "string"
+            Access-Control-Allow-Methods:
+              type: "string"
+            Access-Control-Allow-Credentials:
+              type: "string"
+            Access-Control-Allow-Headers:
+              type: "string"
 
   /token:
-
     post:
-
       consumes:
-
-      - &quot;application/json&quot;
-
+        - "application/json"
       parameters:
-
-      - in: &quot;body&quot;
-
-        name: &quot;TokenRequest&quot;
-
-        required: true
-
-        schema:
-
-          $ref: &quot;#/definitions/TokenRequest&quot;
-
+        - in: "body"
+          name: "TokenRequest"
+          required: true
+          schema:
+            $ref: "#/definitions/TokenRequest"
       responses: {}
-
     options:
-
       consumes:
-
-      - &quot;application/json&quot;
-
+        - "application/json"
       produces:
-
-      - &quot;application/json&quot;
-
+        - "application/json"
       responses:
-
         200:
-
-          description:
-
- &quot;200 response&quot;
-
+          description: "200 response"
           headers:
-
             Access-Control-Allow-Origin:
-
-              type: &quot;string&quot;
-
+              type: "string"
             Access-Control-Allow-Methods:
-
-              type: &quot;string&quot;
-
-           Access-Control-Allow-Credentials:
-
-              type: &quot;string&quot;
-
+              type: "string"
+            Access-Control-Allow-Credentials:
+              type: "string"
             Access-Control-Allow-Headers:
+              type: "string"
 
 securityDefinitions:
-
-  1\_0Hd1KoM5a:
-
-    type: &quot;apiKey&quot;
-
-    name: &quot;Authorization&quot;
-
-    in: &quot;header&quot;
-
-    x-amazon-apigateway-authtype: &quot;cognito\_user\_pools&quot;
+  1_0Hd1KoM5a:
+    type: "apiKey"
+    name: "Authorization"
+    in: "header"
+    x-amazon-apigateway-authtype: "cognito_user_pools"
 
 definitions:
-
   CreateIdentityRequest:
-
-    type: &quot;object&quot;
-
+    type: "object"
     required:
-
-    - &quot;email&quot;
-
-    - &quot;id&quot;
-
-    - &quot;password&quot;
-
+      - "email"
+      - "id"
+      - "password"
     properties:
-
       password:
-
-        type: &quot;string&quot;
-
+        type: "string"
       id:
-
-        type: &quot;string&quot;
-
+        type: "string"
       email:
-
-        type: &quot;string&quot;
-
-    title: &quot;CreateIdentityRequest&quot;
+        type: "string"
+    title: "CreateIdentityRequest"
 
   TokenRequest:
-
-    type: &quot;object&quot;
-
+    type: "object"
     required:
-
-    - &quot;id&quot;
-
-    - &quot;refreshToken&quot;
-
+      - "id"
+      - "refreshToken"
     properties:
-
       id:
-
-        type: &quot;string&quot;
-
+        type: "string"
       refreshToken:
-
-        type: &quot;string&quot;
-
-    title: &quot;TokenRequest&quot;
+        type: "string"
+    title: "TokenRequest"
 
   AddIdentityToGroupRequest:
-
-  type: &quot;object&quot;
-
+    type: "object"
     required:
-
-    - &quot;group&quot;
-
+      - "group"
     properties:
-
       group:
-
-        type: &quot;string&quot;
-
-    title: &quot;AddIdentityToGroupRequest&quot;
+        type: "string"
+    title: "AddIdentityToGroupRequest"
 
   LoginRequest:
-
-    type: &quot;object&quot;
-
+    type: "object"
     required:
-
-    - &quot;id&quot;
-
-    - &quot;password&quot;
-
+      - "id"
+      - "password"
     properties:
-
       password:
-
-        type: &quot;string&quot;
-
+        type: "string"
       id:
-
-        type: &quot;string&quot;
-
-    title: &quot;LoginRequest&quot;
+        type: "string"
+    title: "LoginRequest"
 
   Session:
-
-    type: &quot;object&quot;
-
+    type: "object"
     properties:
-
       groups:
-
-        type: &quot;string&quot;
-
-        description:
-
- &quot;Group membership of current logged in User.&quot;
-
+        type: "string"
+        description: "Group membership of the current logged-in User."
       username:
-
-        type: &quot;string&quot;
-
-        description:
-
- &quot;Current logged in User.&quot;
-
-    title: &quot;Session&quot;
+        type: "string"
+        description: "Current logged-in User."
+    title: "Session"
 ```
 
 #### Sample Payloads
-
-Make sure header content-type is set to _application/json_.
+Make sure header content-type is set to _application/json_
 
 ##### HTTP POST
 
@@ -867,13 +516,10 @@ Make sure header content-type is set to _application/json_.
 _N.B. call the Composite Service sign up function to register your user id._
 
 #### User login
-``` yml
+``` json
 {
-
-&quot;id&quot;: &quot;246810&quot;,
-
-&quot;password&quot;: &quot;Value12#&quot;,
-
+  "id": "246810",
+  "password": "Value12#"
 }
 ```
 
@@ -882,7 +528,6 @@ _N.B. call the Composite Service sign up function to register your user id._
 #### Validate session
 
 Header
-
 Authorization:&lt;IdToken&gt;
 
 _no body_
@@ -893,636 +538,380 @@ The Paper Microservice allows users to create, update, query and delete papers/c
 
 #### Endpoint URI&#39;s
 
-POST - [https://m4pss0w907.execute-api.us-east-1.amazonaws.com/dev/paper](https://m4pss0w907.execute-api.us-east-1.amazonaws.com/dev/paper) [
-](https://m4pss0w907.execute-api.us-east-1.amazonaws.com/dev/paper) GET - [https://m4pss0w907.execute-api.us-east-1.amazonaws.com/dev/paper/{id}](https://m4pss0w907.execute-api.us-east-1.amazonaws.com/dev/paper/%7Bid%7D) [
-](https://m4pss0w907.execute-api.us-east-1.amazonaws.com/dev/paper/%7Bid%7D) GET - [https://m4pss0w907.execute-api.us-east-1.amazonaws.com/dev/paper](https://m4pss0w907.execute-api.us-east-1.amazonaws.com/dev/paper) [
-](https://m4pss0w907.execute-api.us-east-1.amazonaws.com/dev/paper) PUT - [https://m4pss0w907.execute-api.us-east-1.amazonaws.com/dev/paper/{id}](https://m4pss0w907.execute-api.us-east-1.amazonaws.com/dev/paper/%7Bid%7D) [
-](https://m4pss0w907.execute-api.us-east-1.amazonaws.com/dev/paper/%7Bid%7D) PATCH - [https://m4pss0w907.execute-api.us-east-1.amazonaws.com/dev/paper/{id}](https://m4pss0w907.execute-api.us-east-1.amazonaws.com/dev/paper/%7Bid%7D) [
-](https://m4pss0w907.execute-api.us-east-1.amazonaws.com/dev/paper/%7Bid%7D) DELETE - [https://m4pss0w907.execute-api.us-east-1.amazonaws.com/dev/paper/{id}](https://m4pss0w907.execute-api.us-east-1.amazonaws.com/dev/paper/%7Bid%7D)
+POST 
+- [https://m4pss0w907.execute-api.us-east-1.amazonaws.com/dev/paper](https://m4pss0w907.execute-api.us-east-1.amazonaws.com/dev/paper) 
+[](https://m4pss0w907.execute-api.us-east-1.amazonaws.com/dev/paper) 
 
-#### Swagger Definition
+GET 
+- [https://m4pss0w907.execute-api.us-east-1.amazonaws.com/dev/paper/{id}](https://m4pss0w907.execute-api.us-east-1.amazonaws.com/dev/paper/%7Bid%7D) 
+[](https://m4pss0w907.execute-api.us-east-1.amazonaws.com/dev/paper/%7Bid%7D) 
+GET 
+- [https://m4pss0w907.execute-api.us-east-1.amazonaws.com/dev/paper](https://m4pss0w907.execute-api.us-east-1.amazonaws.com/dev/paper) 
+[](https://m4pss0w907.execute-api.us-east-1.amazonaws.com/dev/paper) 
+
+PUT - [https://m4pss0w907.execute-api.us-east-1.amazonaws.com/dev/paper/{id}](https://m4pss0w907.execute-api.us-east-1.amazonaws.com/dev/paper/%7Bid%7D) [](https://m4pss0w907.execute-api.us-east-1.amazonaws.com/dev/paper/%7Bid%7D) 
+
+PATCH 
+- [https://m4pss0w907.execute-api.us-east-1.amazonaws.com/dev/paper/{id}](https://m4pss0w907.execute-api.us-east-1.amazonaws.com/dev/paper/%7Bid%7D) 
+[](https://m4pss0w907.execute-api.us-east-1.amazonaws.com/dev/paper/%7Bid%7D) 
+
+DELETE 
+- [https://m4pss0w907.execute-api.us-east-1.amazonaws.com/dev/paper/{id}](https://m4pss0w907.execute-api.us-east-1.amazonaws.com/dev/paper/%7Bid%7D)
+
+#### Paper Microservice Swagger Definition
 
 ```yml
----swagger: &quot;2.0&quot;
+swagger: "2.0"
 
 info:
+  version: "2017-09-04T07:12:14Z"
+  title: "dev-paper-microservice"
 
-  version: &quot;2017-09-04T07:12:14Z&quot;
-
-  title: &quot;dev-paper-microservice&quot;
-
-host: &quot;m4pss0w907.execute-api.us-east-1.amazonaws.com&quot;
-
-basePath: &quot;/dev&quot;
+host: "m4pss0w907.execute-api.us-east-1.amazonaws.com"
+basePath: "/dev"
 
 schemes:
-
-- &quot;https&quot;
+  - "https"
 
 paths:
-
   /paper:
-
     get:
-
       produces:
-
-      - &quot;application/json&quot;
-
+        - "application/json"
       responses:
-
         200:
-
-          description: &quot;200 response&quot;
-
+          description: "200 response"
           schema:
-
-            $ref: &quot;#/definitions/Papers&quot;
-
+            $ref: "#/definitions/Papers"
       security:
-
-      - 1\_0Hd1KoM5a: []
-
+        - 1_0Hd1KoM5a: []
     post:
-
       consumes:
-
-      - &quot;application/json&quot;
-
+        - "application/json"
       produces:
-
-      - &quot;application/json&quot;
-
+        - "application/json"
       parameters:
-
-      - in: &quot;body&quot;
-
-        name: &quot;Paper&quot;
-
-       required: true
-
-        schema:
-
-          $ref: &quot;#/definitions/Paper&quot;
-
-      responses:
-
-        201:
-
-          description: &quot;201 response&quot;
-
+        - in: "body"
+          name: "Paper"
+          required: true
           schema:
-
-            $ref: &quot;#/definitions/Paper&quot;
-
-     security:
-
-      - 1\_0Hd1KoM5a: []
-
-    options:
-
-      consumes:
-
-      - &quot;application/json&quot;
-
-      produces:
-
-      - &quot;application/json&quot;
-
+            $ref: "#/definitions/Paper"
       responses:
-
+        201:
+          description: "201 response"
+          schema:
+            $ref: "#/definitions/Paper"
+      security:
+        - 1_0Hd1KoM5a: []
+    options:
+      consumes:
+        - "application/json"
+      produces:
+        - "application/json"
+      responses:
         200:
-
-          description: &quot;200 response&quot;
-
+          description: "200 response"
           headers:
-
             Access-Control-Allow-Origin:
-
-              type: &quot;string&quot;
-
+              type: "string"
             Access-Control-Allow-Methods:
-
-              type: &quot;string&quot;
-
+              type: "string"
             Access-Control-Allow-Credentials:
-
-              type: &quot;string&quot;
-
+              type: "string"
             Access-Control-Allow-Headers:
-
-              type: &quot;string&quot;
+              type: "string"
 
   /paper/{id}:
-
     get:
-
       produces:
-
-      - &quot;application/json&quot;
-
-     responses:
-
+        - "application/json"
+      responses:
         200:
-
-          description: &quot;200 response&quot;
-
+          description: "200 response"
           schema:
-
-            $ref: &quot;#/definitions/Paper&quot;
-
+            $ref: "#/definitions/Paper"
       security:
-
-      - 1\_0Hd1KoM5a: []
-
+        - 1_0Hd1KoM5a: []
     put:
-
       consumes:
-
-      - &quot;application/json&quot;
-
+        - "application/json"
       produces:
-
-      - &quot;application/json&quot;
-
+        - "application/json"
       parameters:
-
-      - in: &quot;body&quot;
-
-        name: &quot;Paper&quot;
-
-        required: true
-
-        schema:
-
-          $ref: &quot;#/definitions/Paper&quot;
-
-      responses:
-
-        201:
-
-          description: &quot;201 response&quot;
-
+        - in: "body"
+          name: "Paper"
+          required: true
           schema:
-
-            $ref: &quot;#/definitions/Paper&quot;
-
+            $ref: "#/definitions/Paper"
+      responses:
+        201:
+          description: "201 response"
+          schema:
+            $ref: "#/definitions/Paper"
       security:
-
-      - 1\_0Hd1KoM5a: []
-
+        - 1_0Hd1KoM5a: []
     delete:
-
       produces:
-
-      - &quot;application/json&quot;
-
+        - "application/json"
       responses:
-
         200:
-
-          description: &quot;200 response&quot;
-
+          description: "200 response"
           schema:
-
-            $ref: &quot;#/definitions/Paper&quot;
-
+            $ref: "#/definitions/Paper"
       security:
-
-      - 1\_0Hd1KoM5a: []
-
+        - 1_0Hd1KoM5a: []
     options:
-
       consumes:
-
-      - &quot;application/json&quot;
-
-     produces:
-
-      - &quot;application/json&quot;
-
-      responses:
-
-        200:
-
-          description: &quot;200 response&quot;
-
-          headers:
-
-            Access-Control-Allow-Origin:
-
-              type: &quot;string&quot;
-
-            Access-Control-Allow-Methods:
-
-              type: &quot;string&quot;
-
-           Access-Control-Allow-Credentials:
-
-              type: &quot;string&quot;
-
-            Access-Control-Allow-Headers:
-
-              type: &quot;string&quot;
-
-    patch:
-
-      consumes:
-
-      - &quot;application/json&quot;
-
+        - "application/json"
       produces:
-
-      - &quot;application/json&quot;
-
+        - "application/json"
+      responses:
+        200:
+          description: "200 response"
+          headers:
+            Access-Control-Allow-Origin:
+              type: "string"
+            Access-Control-Allow-Methods:
+              type: "string"
+            Access-Control-Allow-Credentials:
+              type: "string"
+            Access-Control-Allow-Headers:
+              type: "string"
+    patch:
+      consumes:
+        - "application/json"
+      produces:
+        - "application/json"
       parameters:
-
-      - in: &quot;body&quot;
-
-        name: &quot;Paper&quot;
-
-        required: true
-
-        schema:
-
-          $ref: &quot;#/definitions/Paper&quot;
-
-     responses:
-
-        201:
-
-          description: &quot;201 response&quot;
-
+        - in: "body"
+          name: "Paper"
+          required: true
           schema:
-
-            $ref: &quot;#/definitions/Paper&quot;
-
+            $ref: "#/definitions/Paper"
+      responses:
+        201:
+          description: "201 response"
+          schema:
+            $ref: "#/definitions/Paper"
       security:
-
-      - 1\_0Hd1KoM5a: []
+        - 1_0Hd1KoM5a: []
 
 securityDefinitions:
+  1_0Hd1KoM5a:
+    type: "apiKey"
+    name: "Authorization"
+    in: "header"
+    x-amazon-apigateway-authtype: "cognito_user_pools"
 
-  1\_0Hd1KoM5a:
-
-    type: &quot;apiKey&quot;
-
-    name: &quot;Authorization&quot;
-
-    in: &quot;header&quot;
-
-    x-amazon-apigateway-authtype: &quot;cognito\_user\_pools&quot;definitions:
-
+definitions:
   Papers:
-
-   title: &quot;Papers&quot;
-
-    type: &quot;array&quot;
-
+    title: "Papers"
+    type: "array"
     items:
-
-      $ref: &quot;#/definitions/Paper&quot;
+      $ref: "#/definitions/Paper"
 
   Paper:
-
-   type: &quot;object&quot;
-
+    type: "object"
     properties:
-
       lecturerId:
-
-        type: &quot;string&quot;
-
-       description: &quot;A unique lecturer identifier.&quot;
-
+        type: "string"
+        description: "A unique lecturer identifier."
       createdAt:
-
-        type: &quot;string&quot;
-
-       format: &quot;date-time&quot;
-
-        description: &quot;Record creation date (read only).&quot;
-
+        type: "string"
+        format: "date-time"
+        description: "Record creation date (read only)."
       stream:
-
-        type: &quot;string&quot;
-
-        description: &quot;Stream of the paper&quot;
-
+        type: "string"
+        description: "Stream of the paper."
       year:
-
-        type: &quot;string&quot;
-
-        description: &quot;Semester of the paper.&quot;
-
+        type: "string"
+        description: "Semester of the paper."
       name:
-
-        type: &quot;string&quot;
-
-        description: &quot;Descriptive name of the paper.&quot;
-
-     id:
-
-        type: &quot;string&quot;
-
-        description: &quot;A unique paper identifier.&quot;
-
+        type: "string"
+        description: "Descriptive name of the paper."
+      id:
+        type: "string"
+        description: "A unique paper identifier."
       room:
-
-        type: &quot;string&quot;
-
-        description: &quot;Reference to the building and room location of the paper.&quot;
-
+        type: "string"
+        description: "Reference to the building and room location of the paper."
       status:
-
-        type: &quot;string&quot;
-
-        description: &quot;Status of the paper - active|inactive.&quot;
-
-     updatedAt:
-
-        type: &quot;string&quot;
-
-        format: &quot;date-time&quot;
-
-        description: &quot;Record update date (read only).&quot;
+        type: "string"
+        description: "Status of the paper - active|inactive."
+      updatedAt:
+        type: "string"
+        format: "date-time"
+        description: "Record update date (read only)."
 ```
 
 #### title: &quot;Paper&quot;
 Sample Payloads
 
-Make sure header content-type is set to _application/json_.
+Make sure header content-type is set to _application/json_
 
 ##### HTTP POST
 
 #### Register a new paper
 
-_N.B. call the Composite Service addPaper  function to register your new course._
+_N.B. call the Composite Service **addPaper** function to register your new Class course_
 
-### 4.2.4 Registration Microservice
+### 4 Registration Microservice
 
-The Registration Microservice allows a user to register to attend a paper.
+The Registration Microservice allows a user to register to attend a paper
 
 #### Endpoint URI&#39;s
 
-POST - [https://tsom3l8zzg.execute-api.us-east-1.amazonaws.com/dev/registration](https://tsom3l8zzg.execute-api.us-east-1.amazonaws.com/dev/registration) [](https://tsom3l8zzg.execute-api.us-east-1.amazonaws.com/dev/registration) GET - [https://tsom3l8zzg.execute-api.us-east-1.amazonaws.com/dev/registration/{id}](https://tsom3l8zzg.execute-api.us-east-1.amazonaws.com/dev/registration/%7Bid%7D) [
-](https://tsom3l8zzg.execute-api.us-east-1.amazonaws.com/dev/registration/%7Bid%7D) GET - [https://tsom3l8zzg.execute-api.us-east-1.amazonaws.com/dev/registration](https://tsom3l8zzg.execute-api.us-east-1.amazonaws.com/dev/registration) [
-](https://tsom3l8zzg.execute-api.us-east-1.amazonaws.com/dev/registration) DELETE - [https://tsom3l8zzg.execute-api.us-east-1.amazonaws.com/dev/registration/{id}](https://tsom3l8zzg.execute-api.us-east-1.amazonaws.com/dev/registration/%7Bid%7D)
+POST 
+- [https://tsom3l8zzg.execute-api.us-east-1.amazonaws.com/dev/registration](https://tsom3l8zzg.execute-api.us-east-1.amazonaws.com/dev/registration) 
+[](https://tsom3l8zzg.execute-api.us-east-1.amazonaws.com/dev/registration) 
+
+GET - [https://tsom3l8zzg.execute-api.us-east-1.amazonaws.com/dev/registration/{id}](https://tsom3l8zzg.execute-api.us-east-1.amazonaws.com/dev/registration/%7Bid%7D) 
+[](https://tsom3l8zzg.execute-api.us-east-1.amazonaws.com/dev/registration/%7Bid%7D) 
+GET - [https://tsom3l8zzg.execute-api.us-east-1.amazonaws.com/dev/registration](https://tsom3l8zzg.execute-api.us-east-1.amazonaws.com/dev/registration) [](https://tsom3l8zzg.execute-api.us-east-1.amazonaws.com/dev/registration)
+
+DELETE - [https://tsom3l8zzg.execute-api.us-east-1.amazonaws.com/dev/registration/{id}](https://tsom3l8zzg.execute-api.us-east-1.amazonaws.com/dev/registration/%7Bid%7D)
 
 #### Swagger Definition
 ```yml
----
+swagger: "2.0"
 
-swagger: &quot;2.0&quot;
+info:
+  version: "2017-09-04T07:14:01Z"
+  title: "dev-registration-microservice"
 
-info:  version: &quot;2017-09-04T07:14:01Z&quot;
-
-  title: &quot;dev-registration-microservice&quot;
-
-host: &quot;tsom3l8zzg.execute-api.us-east-1.amazonaws.com&quot;
-
-basePath: &quot;/dev&quot;
+host: "tsom3l8zzg.execute-api.us-east-1.amazonaws.com"
+basePath: "/dev"
 
 schemes:
-
-- &quot;https&quot;
+  - "https"
 
 paths:
-
   /registration:
-
     get:
-
       produces:
-
-      - &quot;application/json&quot;
-
+        - "application/json"
       responses:
-
         200:
-
-          description: &quot;200 response&quot;
-
+          description: "200 response"
           schema:
-
-            $ref: &quot;#/definitions/Registrations&quot;
-
+            $ref: "#/definitions/Registrations"
       security:
-
-      - 1\_0Hd1KoM5a: []
-
+        - 1_0Hd1KoM5a: []
     post:
-
       consumes:
-
-      - &quot;application/json&quot;
-
+        - "application/json"
       produces:
-
-      - &quot;application/json&quot;
-
+        - "application/json"
       parameters:
-
-      - in: &quot;body&quot;
-
-        name: &quot;Registration&quot;
-
-        required: true
-
-        schema:
-
-          $ref: &quot;#/definitions/Registration&quot;
-
+        - in: "body"
+          name: "Registration"
+          required: true
+          schema:
+            $ref: "#/definitions/Registration"
       responses:
-
         201:
-
-         description: &quot;201 response&quot;
-
-         schema:
-
-            $ref: &quot;#/definitions/Registration&quot;
-
-     security:
-
-      - 1\_0Hd1KoM5a: []
-
+          description: "201 response"
+          schema:
+            $ref: "#/definitions/Registration"
+      security:
+        - 1_0Hd1KoM5a: []
     options:
-
       consumes:
-
-      - &quot;application/json&quot;
-
+        - "application/json"
       produces:
-
-      - &quot;application/json&quot;
-
+        - "application/json"
       responses:
-
-       200:
-
-          description: &quot;200 response&quot;
-
+        200:
+          description: "200 response"
           headers:
-
             Access-Control-Allow-Origin:
-
-              type: &quot;string&quot;
-
+              type: "string"
             Access-Control-Allow-Methods:
-
-              type: &quot;string&quot;
-
+              type: "string"
             Access-Control-Allow-Credentials:
-
-              type: &quot;string&quot;
-
+              type: "string"
             Access-Control-Allow-Headers:
+              type: "string"
 
-              type: &quot;string&quot;  /registration/{id}:
-
+  /registration/{id}:
     get:
-
       produces:
-
-      - &quot;application/json&quot;
-
+        - "application/json"
       responses:
-
         200:
-
-          description: &quot;200 response&quot;
-
+          description: "200 response"
           schema:
-
-            $ref: &quot;#/definitions/Registration&quot;
-
-     security:
-
-      - 1\_0Hd1KoM5a: []
-
-   delete:
-
+            $ref: "#/definitions/Registration"
+      security:
+        - 1_0Hd1KoM5a: []
+    delete:
       produces:
-
-      - &quot;application/json&quot;
-
-     responses:
-
+        - "application/json"
+      responses:
         200:
-
-          description: &quot;200 response&quot;
-
+          description: "200 response"
           schema:
-
-            $ref: &quot;#/definitions/Registration&quot;
-
-     security:
-
-      - 1\_0Hd1KoM5a: []
-
+            $ref: "#/definitions/Registration"
+      security:
+        - 1_0Hd1KoM5a: []
     options:
-
-     consumes:
-
-      - &quot;application/json&quot;
-
-     produces:
-
-      - &quot;application/json&quot;
-
-     responses:
-
+      consumes:
+        - "application/json"
+      produces:
+        - "application/json"
+      responses:
         200:
-
-          description: &quot;200 response&quot;
-
+          description: "200 response"
           headers:
-
             Access-Control-Allow-Origin:
-
-              type: &quot;string&quot;
-
+              type: "string"
             Access-Control-Allow-Methods:
-
-              type: &quot;string&quot;
-
+              type: "string"
             Access-Control-Allow-Credentials:
-
-              type: &quot;string&quot;
-
+              type: "string"
             Access-Control-Allow-Headers:
+              type: "string"
 
-              type: &quot;string&quot;securityDefinitions:
-
-  1\_0Hd1KoM5a:
-
-    type: &quot;apiKey&quot;
-
-    name: &quot;Authorization&quot;
-
-    in: &quot;header&quot;
-
-    x-amazon-apigateway-authtype: &quot;cognito\_user\_pools&quot;
+securityDefinitions:
+  1_0Hd1KoM5a:
+    type: "apiKey"
+    name: "Authorization"
+    in: "header"
+    x-amazon-apigateway-authtype: "cognito_user_pools"
 
 definitions:
-
   Registrations:
-
-    title: &quot;Registrations&quot;
-
-    type: &quot;array&quot;
-
+    title: "Registrations"
+    type: "array"
     items:
-
-      $ref: &quot;#/definitions/Registration&quot;
+      $ref: "#/definitions/Registration"
 
   Registration:
-
-    type: &quot;object&quot;
-
-   properties:
-
+    type: "object"
+    properties:
       studentId:
-
-        type: &quot;string&quot;
-
-        description: &quot;A unique student identifier.&quot;
-
-     createdAt:
-
-        type: &quot;string&quot;
-
-        format: &quot;date-time&quot;
-
-        description: &quot;Record creation date (read only).&quot;
-
+        type: "string"
+        description: "A unique student identifier."
+      createdAt:
+        type: "string"
+        format: "date-time"
+        description: "Record creation date (read only)."
       paperId:
-
-        type: &quot;string&quot;
-
-        description: &quot;A unique paper identifier.&quot;
-
+        type: "string"
+        description: "A unique paper identifier."
       status:
-
-       type: &quot;string&quot;
-
-        description: &quot;Status of the user - active|inactive.&quot;
-
+        type: "string"
+        description: "Status of the user - active|inactive."
       updatedAt:
-
-        type: &quot;string&quot;
-
-        format: &quot;date-time&quot;
-
-       description: &quot;Record update date (read only).&quot;
-
-    title: &quot;Registration&quot;
+        type: "string"
+        format: "date-time"
+        description: "Record update date (read only)."
+    title: "Registration"
 ```
 
 #### Sample Payloads
 
-Make sure header content-type is set to _application/json_.
+Make sure header content-type is set to _application/json_
 
 Header Authorization:&lt;IdToken&gt;
 
@@ -1536,253 +925,174 @@ The Room Microservice allows users to create and query classrooms.
 
 #### Endpoint URI&#39;s
 
-POST - [https://rcd471phrl.execute-api.us-east-1.amazonaws.com/dev/room](https://rcd471phrl.execute-api.us-east-1.amazonaws.com/dev/room) [
-](https://rcd471phrl.execute-api.us-east-1.amazonaws.com/dev/room) GET - [https://rcd471phrl.execute-api.us-east-1.amazonaws.com/dev/room/{id}](https://rcd471phrl.execute-api.us-east-1.amazonaws.com/dev/room/%7Bid%7D) [
-](https://rcd471phrl.execute-api.us-east-1.amazonaws.com/dev/room/%7Bid%7D) GET - [https://rcd471phrl.execute-api.us-east-1.amazonaws.com/dev/room](https://rcd471phrl.execute-api.us-east-1.amazonaws.com/dev/room)
+## Unformatted
+POST 
+- [https://rcd471phrl.execute-api.us-east-1.amazonaws.com/dev/room](https://rcd471phrl.execute-api.us-east-1.amazonaws.com/dev/room) 
+[](https://rcd471phrl.execute-api.us-east-1.amazonaws.com/dev/room) 
+GET - [https://rcd471phrl.execute-api.us-east-1.amazonaws.com/dev/room/{id}](https://rcd471phrl.execute-api.us-east-1.amazonaws.com/dev/room/%7Bid%7D) 
+[](https://rcd471phrl.execute-api.us-east-1.amazonaws.com/dev/room/%7Bid%7D) 
+GET - [https://rcd471phrl.execute-api.us-east-1.amazonaws.com/dev/room](https://rcd471phrl.execute-api.us-east-1.amazonaws.com/dev/room)
+
+## Formatted by hand
+HTTP POST
+- [https://rcd471phrl.execute-api.us-east-1.amazonaws.com/dev/room](https://rcd471phrl.execute-api.us-east-1.amazonaws.com/dev/room) 
+
+HTTP GET 
+- [https://rcd471phrl.execute-api.us-east-1.amazonaws.com/dev/room/{id}](https://rcd471phrl.execute-api.us-east-1.amazonaws.com/dev/room/%7Bid%7D) 
+- [https://rcd471phrl.execute-api.us-east-1.amazonaws.com/dev/room/%7Bid%7D](https://rcd471phrl.execute-api.us-east-1.amazonaws.com/dev/room/%7Bid%7D)
+- [https://rcd471phrl.execute-api.us-east-1.amazonaws.com/dev/room](https://rcd471phrl.execute-api.us-east-1.amazonaws.com/dev/room)
+
+## ChatGPT Formatted Endpoints
+Endpoint: https://rcd471phrl.execute-api.us-east-1.amazonaws.com/dev/room
+Method: GET
+
+Endpoint: [https://rcd471phrl.execute-api.us-east-1.amazonaws.com/dev/room/{id}](https://rcd471phrl.execute-api.us-east-
+1.amazonaws.com/dev/room/%7Bid%7D)
+
+Method: GET
+
+Endpoint: https://rcd471phrl.execute-api.us-east-1.amazonaws.com/dev/room
+
+Method: GET
+
 
 #### Swagger Definition
-```yml
----
-
-swagger:
-
- &quot;2.0&quot;
+```yaml
+swagger: "2.0"
 
 info:
+  version: "2017-09-04T07:15:15Z"
+  title: "dev-room-microservice"
 
-  version: &quot;2017-09-04T07:15:15Z&quot;
-
-  title: &quot;dev-room-microservice&quot;
-
-host: &quot;rcd471phrl.execute-api.us-east-1.amazonaws.com&quot;
-
-basePath: &quot;/dev&quot;
+host: "rcd471phrl.execute-api.us-east-1.amazonaws.com"
+basePath: "/dev"
 
 schemes:
-
-- &quot;https&quot;
+  - "https"
 
 paths:
-
   /room:
-
     get:
-
       produces:
-
-      - &quot;application/json&quot;
-
+        - "application/json"
       responses:
-
         200:
-
-          description: &quot;200 response&quot;
-
+          description: "200 response"
           schema:
-
-            $ref: &quot;#/definitions/Rooms&quot;
-
+            $ref: "#/definitions/Rooms"
       security:
-
-      - 1\_0Hd1KoM5a: []
-
+        - 1_0Hd1KoM5a: []
     post:
-
       consumes:
-
-      - &quot;application/json&quot;
-
+        - "application/json"
       produces:
-
-      - &quot;application/json&quot;
-
+        - "application/json"
       parameters:
-
-      - in: &quot;body&quot;
-
-        name: &quot;Room&quot;
-
-        required: true
-
-        schema:
-
-          $ref: &quot;#/definitions/Room&quot;
-
-      responses:
-
-        201:
-
-          description: &quot;201 response&quot;
-
+        - in: "body"
+          name: "Room"
+          required: true
           schema:
-
-            $ref: &quot;#/definitions/Room&quot;
-
-      security:
-
-      - 1\_0Hd1KoM5a: []
-
-    options:
-
-      consumes:
-
-      - &quot;application/json&quot;
-
-      produces:
-
-      - &quot;application/json&quot;
-
+            $ref: "#/definitions/Room"
       responses:
-
+        201:
+          description: "201 response"
+          schema:
+            $ref: "#/definitions/Room"
+      security:
+        - 1_0Hd1KoM5a: []
+    options:
+      consumes:
+        - "application/json"
+      produces:
+        - "application/json"
+      responses:
         200:
-
-          description: &quot;200 response&quot;
-
+          description: "200 response"
           headers:
-
             Access-Control-Allow-Origin:
-
-              type: &quot;string&quot;
-
+              type: "string"
             Access-Control-Allow-Methods:
-
-              type: &quot;string&quot;
-
+              type: "string"
             Access-Control-Allow-Credentials:
-
-              type: &quot;string&quot;
-
+              type: "string"
             Access-Control-Allow-Headers:
-
-              type: &quot;string&quot;
+              type: "string"
 
   /room/{id}:
-
     get:
-
       produces:
-
-      - &quot;application/json&quot;
-
+        - "application/json"
       responses:
-
         200:
-
-          description: &quot;200 response&quot;
-
+          description: "200 response"
           schema:
-
-            $ref: &quot;#/definitions/Room&quot;
-
+            $ref: "#/definitions/Room"
       security:
-
-      - 1\_0Hd1KoM5a: []
-
+        - 1_0Hd1KoM5a: []
     options:
-
       consumes:
-
-      - &quot;application/json&quot;
-
+        - "application/json"
       produces:
-
-      - &quot;application/json&quot;
-
+        - "application/json"
       responses:
-
         200:
-
-          description: &quot;200 response&quot;
-
+          description: "200 response"
           headers:
-
             Access-Control-Allow-Origin:
-
-              type: &quot;string&quot;
-
+              type: "string"
             Access-Control-Allow-Methods:
-
-              type: &quot;string&quot;
-
+              type: "string"
             Access-Control-Allow-Credentials:
-
-              type: &quot;string&quot;
-
+              type: "string"
             Access-Control-Allow-Headers:
+              type: "string"
 
-              type: &quot;string&quot;securityDefinitions:
-
-  1\_0Hd1KoM5a:
-
-    type: &quot;apiKey&quot;
-
-    name: &quot;Authorization&quot;
-
-    in: &quot;header&quot;
-
-    x-amazon-apigateway-authtype: &quot;cognito\_user\_pools&quot;
+securityDefinitions:
+  1_0Hd1KoM5a:
+    type: "apiKey"
+    name: "Authorization"
+    in: "header"
+    x-amazon-apigateway-authtype: "cognito_user_pools"
 
 definitions:
-
   Room:
-
-    type: &quot;object&quot;
-
+    type: "object"
     properties:
-
       createdAt:
-
-        type: &quot;string&quot;
-
-        format: &quot;date-time&quot;
-
-        description: &quot;Record creation date (read only).&quot;
-
+        type: "string"
+        format: "date-time"
+        description: "Record creation date (read only)."
       description:
-
-        type: &quot;string&quot;
-
-        description: &quot;A unique descriptor for the room.&quot;
-
+        type: "string"
+        description: "A unique descriptor for the room."
       id:
-
-        type: &quot;string&quot;
-
-        description: &quot;A unique room identifier.&quot;
-
-    title: &quot;Room&quot;
+        type: "string"
+        description: "A unique room identifier."
+    title: "Room"
 
   Rooms:
-
-    title: &quot;Rooms&quot;
-
-    type: &quot;array&quot;
-
+    title: "Rooms"
+    type: "array"
     items:
-
-      $ref: &quot;#/definitions/Room&quot;
+      $ref: "#/definitions/Room"
 ```
 
 #### Sample Payloads
 
-Make sure header content-type is set to _application/json_.
+Make sure header content-type is set to _application/json_
 
 ##### HTTP POST
 
-Header
-
-Authorization:&lt;IdToken&gt;
+Header Authorization:&lt;IdToken&gt;
 
 #### Create a new room record
 ```json
 {
-
   &quot;id&quot;: &quot;WT201&quot;,
-
   &quot;description&quot;: &quot;A class room in the WT building&quot;
-
 }
 ```
+
 ### 6 User Microservice
 
 The User Microservice allows us to create/update/get/list a User from the Attendance application
@@ -1796,331 +1106,221 @@ POST - [https://fahze41owc.execute-api.us-east-1.amazonaws.com/dev/user](https:/
 ](https://fahze41owc.execute-api.us-east-1.amazonaws.com/dev/user/%7Bid%7D) PATCH - [https://fahze41owc.execute-api.us-east-1.amazonaws.com/dev/user/{id}](https://fahze41owc.execute-api.us-east-1.amazonaws.com/dev/user/%7Bid%7D) [
 ](https://fahze41owc.execute-api.us-east-1.amazonaws.com/dev/user/%7Bid%7D) DELETE - [https://fahze41owc.execute-api.us-east-1.amazonaws.com/dev/user/{id}](https://fahze41owc.execute-api.us-east-1.amazonaws.com/dev/user/%7Bid%7D)
 
+#### ChatGPT format of endpoints
+Endpoint: https://fahze41owc.execute-api.us-east-1.amazonaws.com/dev/user
+
+Method: POST
+Endpoint: [https://fahze41owc.execute-api.us-east-1.amazonaws.com/dev/user/{id}](https://fahze41owc.execute-api.us-east-1.amazonaws.com/dev/user/%7Bid%7D)
+
+Method: GET
+Endpoint: https://fahze41owc.execute-api.us-east-1.amazonaws.com/dev/user
+
+Method: GET
+Endpoint: [https://fahze41owc.execute-api.us-east-1.amazonaws.com/dev/user/{id}](https://fahze41owc.execute-api.us-east-1.amazonaws.com/dev/user/%7Bid%7D)
+
+Method: PUT
+Endpoint: [https://fahze41owc.execute-api.us-east-1.amazonaws.com/dev/user/{id}](https://fahze41owc.execute-api.us-east-1.amazonaws.com/dev/user/%7Bid%7D)
+
+Method: PATCH
+Endpoint: [https://fahze41owc.execute-api.us-east-1.amazonaws.com/dev/user/{id}](https://fahze41owc.execute-api.us-east-1.amazonaws.com/dev/user/%7Bid%7D)
+
+Method: DELETE
+
+## ChatGPT endpoints copy with the copy button
+Here are your HTTP endpoints in markdown format:
+
+1. **Endpoint:** [https://fahze41owc.execute-api.us-east-1.amazonaws.com/dev/user](https://fahze41owc.execute-api.us-east-1.amazonaws.com/dev/user)
+    - Method: POST
+
+2. **Endpoint:** [https://fahze41owc.execute-api.us-east-1.amazonaws.com/dev/user/{id}](https://fahze41owc.execute-api.us-east-1.amazonaws.com/dev/user/%7Bid%7D)
+    - Method: GET
+
+3. **Endpoint:** [https://fahze41owc.execute-api.us-east-1.amazonaws.com/dev/user](https://fahze41owc.execute-api.us-east-1.amazonaws.com/dev/user)
+    - Method: GET
+
+4. **Endpoint:** [https://fahze41owc.execute-api.us-east-1.amazonaws.com/dev/user/{id}](https://fahze41owc.execute-api.us-east-1.amazonaws.com/dev/user/%7Bid%7D)
+    - Method: PUT
+
+5. **Endpoint:** [https://fahze41owc.execute-api.us-east-1.amazonaws.com/dev/user/{id}](https://fahze41owc.execute-api.us-east-1.amazonaws.com/dev/user/%7Bid%7D)
+    - Method: PATCH
+
+6. **Endpoint:** [https://fahze41owc.execute-api.us-east-1.amazonaws.com/dev/user/{id}](https://fahze41owc.execute-api.us-east-1.amazonaws.com/dev/user/%7Bid%7D)
+    - Method: DELETE
+
+
 #### Swagger Definition
 ```yml
----
+swagger: "2.0"
 
-swagger: &quot;2.0&quot;
+info:
+  version: "2017-09-04T07:16:51Z"
+  title: "dev-user-microservice"
 
-info:  version: &quot;2017-09-04T07:16:51Z&quot;
+host: "fahze41owc.execute-api.us-east-1.amazonaws.com"
+basePath: "/dev"
+schemes:
+  - "https"
 
-  title: &quot;dev-user-microservice&quot;
-
-host: &quot;fahze41owc.execute-api.us-east-1.amazonaws.com&quot;
-
-basePath: &quot;/dev&quot;schemes:
-
-- &quot;https&quot;paths:
-
+paths:
   /user:
-
     get:
-
       produces:
-
-      - &quot;application/json&quot;
-
+        - "application/json"
       responses:
-
         200:
-
-          description: &quot;200 response&quot;
-
+          description: "200 response"
           schema:
-
-            $ref: &quot;#/definitions/Users&quot;
-
+            $ref: "#/definitions/Users"
       security:
-
-      - 1\_0Hd1KoM5a: []
-
+        - 1_0Hd1KoM5a: []
     post:
-
       consumes:
-
-      - &quot;application/json&quot;
-
+        - "application/json"
       produces:
-
-      - &quot;application/json&quot;
-
+        - "application/json"
       parameters:
-
-      - in: &quot;body&quot;
-
-        name: &quot;User&quot;
-
-        required: true
-
-        schema:
-
-          $ref: &quot;#/definitions/User&quot;
-
-      responses:
-
-        201:
-
-          description: &quot;201 response&quot;
-
+        - in: "body"
+          name: "User"
+          required: true
           schema:
-
-            $ref: &quot;#/definitions/User&quot;
-
-      security:
-
-      - 1\_0Hd1KoM5a: []
-
-    options:
-
-      consumes:
-
-      - &quot;application/json&quot;
-
-      produces:
-
-      - &quot;application/json&quot;
-
+            $ref: "#/definitions/User"
       responses:
-
+        201:
+          description: "201 response"
+          schema:
+            $ref: "#/definitions/User"
+      security:
+        - 1_0Hd1KoM5a: []
+    options:
+      consumes:
+        - "application/json"
+      produces:
+        - "application/json"
+      responses:
         200:
-
-          description: &quot;200 response&quot;
-
+          description: "200 response"
           headers:
-
             Access-Control-Allow-Origin:
-
-              type: &quot;string&quot;
-
+              type: "string"
             Access-Control-Allow-Methods:
-
-              type: &quot;string&quot;
-
+              type: "string"
             Access-Control-Allow-Credentials:
-
-              type: &quot;string&quot;
-
+              type: "string"
             Access-Control-Allow-Headers:
+              type: "string"
 
-              type: &quot;string&quot;  /user/{id}:
-
+  /user/{id}:
     get:
-
       produces:
-
-      - &quot;application/json&quot;
-
+        - "application/json"
       responses:
-
         200:
-
-          description: &quot;200 response&quot;
-
+          description: "200 response"
           schema:
-
-            $ref: &quot;#/definitions/User&quot;
-
+            $ref: "#/definitions/User"
     put:
-
       consumes:
-
-      - &quot;application/json&quot;
-
+        - "application/json"
       produces:
-
-      - &quot;application/json&quot;
-
+        - "application/json"
       parameters:
-
-      - in: &quot;body&quot;
-
-        name: &quot;User&quot;
-
-        required: true
-
-        schema:
-
-          $ref: &quot;#/definitions/User&quot;
-
+        - in: "body"
+          name: "User"
+          required: true
+          schema:
+            $ref: "#/definitions/User"
       responses:
-
         201:
-
-          description: &quot;201 response&quot;
-
+          description: "201 response"
           schema:
-
-            $ref: &quot;#/definitions/User&quot;
-
+            $ref: "#/definitions/User"
       security:
-
-      - 1\_0Hd1KoM5a: []
-
+        - 1_0Hd1KoM5a: []
     delete:
-
       produces:
-
-      - &quot;application/json&quot;
-
+        - "application/json"
       responses:
-
         200:
-
-          description: &quot;200 response&quot;
-
+          description: "200 response"
           schema:
-
-            $ref: &quot;#/definitions/User&quot;
-
+            $ref: "#/definitions/User"
       security:
-
-      - 1\_0Hd1KoM5a: []
-
+        - 1_0Hd1KoM5a: []
     options:
-
-     consumes:
-
-      - &quot;application/json&quot;
-
-      produces:
-
-      - &quot;application/json&quot;
-
-      responses:
-
-        200:
-
-          description: &quot;200 response&quot;
-
-          headers:
-
-            Access-Control-Allow-Origin:
-
-              type: &quot;string&quot;
-
-            Access-Control-Allow-Methods:
-
-              type: &quot;string&quot;
-
-            Access-Control-Allow-Credentials:
-
-              type: &quot;string&quot;
-
-            Access-Control-Allow-Headers:
-
-              type: &quot;string&quot;
-
-    patch:
-
       consumes:
-
-      - &quot;application/json&quot;
-
+        - "application/json"
       produces:
-
-      - &quot;application/json&quot;
-
-      parameters:
-
-      - in: &quot;body&quot;
-
-        name: &quot;User&quot;
-
-        required: true
-
-        schema:
-
-          $ref: &quot;#/definitions/User&quot;
-
+        - "application/json"
       responses:
-
         200:
-
-          description: &quot;200 response&quot;
-
+          description: "200 response"
+          headers:
+            Access-Control-Allow-Origin:
+              type: "string"
+            Access-Control-Allow-Methods:
+              type: "string"
+            Access-Control-Allow-Credentials:
+              type: "string"
+            Access-Control-Allow-Headers:
+              type: "string"
+    patch:
+      consumes:
+        - "application/json"
+      produces:
+        - "application/json"
+      parameters:
+        - in: "body"
+          name: "User"
+          required: true
           schema:
-
-            $ref: &quot;#/definitions/User&quot;
-
+            $ref: "#/definitions/User"
+      responses:
+        200:
+          description: "200 response"
+          schema:
+            $ref: "#/definitions/User"
       security:
+        - 1_0Hd1KoM5a: []
 
-      - 1\_0Hd1KoM5a: []
-
-securityDefinitions:  1\_0Hd1KoM5a:
-
-    type: &quot;apiKey&quot;
-
-    name: &quot;Authorization&quot;
-
-    in: &quot;header&quot;
-
-    x-amazon-apigateway-authtype: &quot;cognito\_user\_pools&quot;
+securityDefinitions:
+  1_0Hd1KoM5a:
+    type: "apiKey"
+    name: "Authorization"
+    in: "header"
+    x-amazon-apigateway-authtype: "cognito_user_pools"
 
 definitions:
-
   User:
-
-    type:
-
- &quot;object&quot;
-
+    type: "object"
     properties:
-
       firstName:
-
-        type: &quot;string&quot;
-
+        type: "string"
       lastName:
-
-        type: &quot;string&quot;
-
+        type: "string"
       createdAt:
-
-        type: &quot;string&quot;
-
-        format: &quot;date-time&quot;
-
-        description: &quot;Record creation date (read only).&quot;
-
+        type: "string"
+        format: "date-time"
+        description: "Record creation date (read only)."
       id:
-
-        type: &quot;string&quot;
-
-        description: &quot;A unique user identifier.&quot;
-
+        type: "string"
+        description: "A unique user identifier."
       type:
-
-        type: &quot;string&quot;
-
-        description: &quot;Type of user - student|lecturer|administrator.&quot;
-
-     status:
-
-        type: &quot;string&quot;
-
-       description: &quot;Status of the user - active|inactive.&quot;
-
+        type: "string"
+        description: "Type of user - student|lecturer|administrator."
+      status:
+        type: "string"
+        description: "Status of the user - active|inactive."
       updatedAt:
+        type: "string"
+        format: "date-time"
+        description: "Record update date (read only)."
+    title: "User"
 
-        type: &quot;string&quot;
-
-        format: &quot;date-time&quot;
-
-        description: &quot;Record update date (read only).&quot;
-
-    title:
-
- &quot;User&quot;
-
- Users:
-
-    title: &quot;Users&quot;
-
-   type: &quot;array&quot;
-
+  Users:
+    title: "Users"
+    type: "array"
     items:
-
-      $ref: &quot;#/definitions/User&quot;
+      $ref: "#/definitions/User"
 ```
 
 #### Sample Payloads
@@ -2130,67 +1330,49 @@ Make sure header content-type is set to _application/json_.
 ##### HTTP GET
 
 #### List users ( **no** user id passed in URI)
+``` json
+[
+  {
+    "id": "102030",
+    "firstName": "Julito",
+    "lastName": "Schwartzenegger",
+    "type": "administrator",
+    "status": "active",
+    "createdAt": "2017-08-31T00:10:38.357Z",
+    "updatedAt": "2017-08-31T00:10:38.357Z"
+  },
+  {
+    "id": "103460",
+    "firstName": "Barrack",
+    "lastName": "Obama",
+    "type": "student",
+    "status": "inactive",
+    "createdAt": "2017-08-31T00:10:38.357Z",
+    "updatedAt": "2017-08-31T00:10:38.357Z"
+  }
+  // Add more user objects if needed
+]
 ```
-[{
 
-&quot;id&quot;: &quot;102030&quot;
-
-      &quot;firstName&quot;: &quot;Julito&quot;,
-
-      &quot;lastName&quot;: &quot;Schwartzenegger&quot;,
-
-      &quot;type&quot;: &quot;administrator&quot;,
-
-      &quot;status&quot;: &quot;active&quot;,
-
-      &quot;createdAt&quot;: &quot;2017-08-31T00:10:38.357Z&quot;,
-
-      &quot;updatedAt&quot;: &quot;2017-08-31T00:10:38.357Z&quot;},
-
-{
-
-&quot;id&quot;: &quot;103460&quot;
-
-      &quot;firstName&quot;: &quot;Barrack&quot;,
-
-      &quot;lastName&quot;: &quot;Obama&quot;,
-
-      &quot;type&quot;: &quot;student&quot;,
-
-      &quot;status&quot;: &quot;inactive&quot;,
-
-      &quot;createdAt&quot;: &quot;2017-08-31T00:10:38.357Z&quot;,
-
-      &quot;updatedAt&quot;: &quot;2017-08-31T00:10:38.357Z&quot;},
-
-         _etc …_]
-```
 #### Retrieve user (user id passed in URI)
 ```
 {
-
- &quot;id&quot;: &quot;102030&quot;
-
-      &quot;firstName&quot;: &quot;Julito&quot;,
-
-      &quot;lastName&quot;: &quot;Schwartzenegger&quot;,
-
-      &quot;type&quot;: &quot;administrator&quot;,
-
-      &quot;status&quot;: &quot;active&quot;,
-
-      &quot;createdAt&quot;: &quot;2017-08-31T00:10:38.357Z&quot;,
-
-      &quot;updatedAt&quot;: &quot;2017-08-31T00:10:38.357Z&quot;
-
+  "id": "102030",
+  "firstName": "Julito",
+  "lastName": "Schwartzenegger",
+  "type": "administrator",
+  "status": "active",
+  "createdAt": "2017-08-31T00:10:38.357Z",
+  "updatedAt": "2017-08-31T00:10:38.357Z"
 }
+
 ```
 HTTP POST
 
 Header Authorization:&lt;IdToken&gt;
 
 Request body with &quot;id&quot;
-```
+```json
 {
 
       &quot;id&quot;: &quot;10295765&quot;,
@@ -2202,9 +1384,10 @@ Request body with &quot;id&quot;
       &quot;type&quot;: &quot;administrator&quot;
 
 }
+```
 
 Request body no &quot;id&quot; (will be autogenerated)
-
+``` json
 {
 
       &quot;firstName&quot;: &quot;Arnold&quot;,
@@ -2217,15 +1400,11 @@ Request body no &quot;id&quot; (will be autogenerated)
 ```
 
 Request body fail Scenario
-```
+```json
 {
-
     &quot;firstName&quot;: &quot;Arnold&quot;,
-
       &quot;lastName&quot;: &quot;Schwartzenegger&quot;,
-
       &quot;type&quot;: &quot;trapeze artist&quot;
-
 }
 ```
 
@@ -2236,7 +1415,7 @@ Header
 Authorization:&lt;IdToken&gt;
 
 Request body activate user (user id passed in URI)
-
+```json
 {
 
     &quot;firstName&quot;: &quot;Jack&quot;,
@@ -2248,33 +1427,24 @@ Request body activate user (user id passed in URI)
      &quot;status&quot;: &quot;active&quot;
 
 }
-
+```
 Request body deactivate user (user id passed in URI)
-
+```json
 {
 
   &quot;firstName&quot;: &quot;Jack&quot;,
-
       &quot;lastName&quot;: &quot;Black&quot;,
-
       &quot;type&quot;: &quot;lecturer&quot;,
-
      &quot;status&quot;: &quot;inactive&quot;
 
 }
-
+```
 Request body fail scenario (user id passed in URI)
-
+```json
 {
-
- &quot;firstName&quot;: &quot;Jack&quot;,
-
-      &quot;lastName&quot;: &quot;Black&quot;,
-
-     &quot;type&quot;: &quot;lecturer&quot;,
-
-      &quot;status&quot;: &quot;off&quot;
-
+  "firstName": "Jack",
+  "lastName": "Black",
+  "type": "lecturer",
+  "status": "off"
 }
-
 ```
