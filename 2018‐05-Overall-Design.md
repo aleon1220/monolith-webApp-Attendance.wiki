@@ -4,11 +4,11 @@ The Attendance System makes use of five microservices. These are represented in 
 
 There are 5 microservices in use. They are:
 
-1. User
+1. Attendance
 2. Registration
 3. Paper
 4. Room
-5. Attendance
+5. User
 
 ![MicroServicesAPI](images/2018/05/microservicesapi.png)
 
@@ -25,7 +25,7 @@ The Attendance Microservice allows a user to register whether they will be prese
 POST - [https://v7uvize1nc.execute-api.us-east-1.amazonaws.com/dev/attendance](https://v7uvize1nc.execute-api.us-east-1.amazonaws.com/dev/attendance) [
 ](https://v7uvize1nc.execute-api.us-east-1.amazonaws.com/dev/attendance) GET - [https://v7uvize1nc.execute-api.us-east-1.amazonaws.com/dev/attendance](https://v7uvize1nc.execute-api.us-east-1.amazonaws.com/dev/attendance)
 
-#### Swagger Definition
+#### Attendance Microservice Swagger Definition
 
 ```yml
 ---
@@ -114,7 +114,7 @@ definitions:
         description: "A unique paper identifier."
       status:
         type: "string"
-        description: "Status of the user - present|absent."
+        description: "Status of the student - present | absent"
     title: "Attendance"
 
   Attendees:
@@ -122,24 +122,22 @@ definitions:
     type: "array"
     items:
       $ref: "#/definitions/Attendance"
-
 ```
 
 #### Sample Payloads
 
-Make sure header content-type is set to _application/json_.
+Make sure header content-type is set to `_application/json_` in your REST Client
 
-##### HTTP POST
-
-#### Register attendance for a student
-
+### Register attendance for a student
 N.B. call the Composite Service addAttendance function to register your attendance.
+- HTTP POST
+- HTTP GET
 
- HTTP GET
-
+```
 Header
 
 Authorization:&lt;IdToken&gt;
+```
 
 #### List all attendances (filter parameters studentId=? and/or paperId=?)
 
@@ -167,26 +165,18 @@ The signup form allows a user to register an identity and link it to their user 
 ##### _Figure17: Signup orchestration_
 
 #### Endpoint URI&#39;s
-```
-
-POST [https://xgdeevdwh1.execute-api.us-east-1.amazonaws.com/addAttendance](https://xgdeevdwh1.execute-api.us-east-1.amazonaws.com/addAttendance)
-
-POST [https://xgdeevdwh1.execute-api.us-east-1.amazonaws.com/addRegistration](https://xgdeevdwh1.execute-api.us-east-1.amazonaws.com/addRegistration)
-
-POST [https://xgdeevdwh1.execute-api.us-east-1.amazonaws.com/addPaper](https://xgdeevdwh1.execute-api.us-east-1.amazonaws.com/addPaper)
-
-POST [https://xgdeevdwh1.execute-api.us-east-1.amazonaws.com/signup](https://xgdeevdwh1.execute-api.us-east-1.amazonaws.com/signup)
+* POST addAttendance [https://xgdeevdwh1.execute-api.us-east-1.amazonaws.com/addAttendance](https://xgdeevdwh1.execute-api.us-east-1.amazonaws.com/addAttendance)
+* POST addRegistration [https://xgdeevdwh1.execute-api.us-east-1.amazonaws.com/addRegistration](https://xgdeevdwh1.execute-api.us-east-1.amazonaws.com/addRegistration)
+* POST addPaper [https://xgdeevdwh1.execute-api.us-east-1.amazonaws.com/addPaper](https://xgdeevdwh1.execute-api.us-east-1.amazonaws.com/addPaper)
+* POST signup [https://xgdeevdwh1.execute-api.us-east-1.amazonaws.com/signup](https://xgdeevdwh1.execute-api.us-east-1.amazonaws.com/signup)
 
 #### Swagger Definition
-
+```yaml
 ---
-
 swagger: &quot;2.0&quot;
 
 info:
-
   version: &quot;2017-09-02T10:54:01Z&quot;
-
   title: &quot;dev-composite-service&quot;
 
 host: &quot;xgdeevdwh1.execute-api.us-east-1.amazonaws.com&quot;
@@ -380,6 +370,7 @@ definitions:
     type: &quot;object&quot;
 
     title: &quot;Empty Schema&quot;
+```
 
 #### Sample Payloads
 
@@ -392,7 +383,7 @@ Header
 Authorization:&lt;IdToken&gt;
 
 #### Register attendance for a student
-
+```
 {
 
 &quot;studentId&quot;: &quot;246810&quot;,
@@ -402,9 +393,9 @@ Authorization:&lt;IdToken&gt;
  &quot;status&quot;: &quot;present&quot;
 
 }
-
+```
 #### Publish a new paper/course
-
+```
 {
 
 &quot;id&quot;: &quot;INFS808&quot;,
@@ -420,9 +411,9 @@ Authorization:&lt;IdToken&gt;
 &quot;room&quot;: &quot;WT201&quot;
 
 }
-
+```
 #### Register a student for a paper
-
+```
 {
 
 &quot;studentId&quot;: &quot;246810&quot;,
@@ -430,11 +421,10 @@ Authorization:&lt;IdToken&gt;
 &quot;paperId&quot;: &quot;INFS808&quot;
 
 }
-
+```
 #### User sign-up
-
+```
 {
-
 &quot;id&quot;: &quot;246810&quot;,
 
 &quot;password&quot;: &quot;Value12#&quot;,
@@ -442,20 +432,25 @@ Authorization:&lt;IdToken&gt;
 &quot;email&quot;: [jonathan.t@xtra.co.nz](mailto:jonathan.t@xtra.co.nz)
 
 }
-
+```
 ### 4.2.2 Identity Microservice
-
 The Identity Microservice allows a user to login/logout/signup to the Attendance application.
 
 #### Endpoint URI&#39;s
+* POST - [https://ctpoixww04.execute-api.us-east-1.amazonaws.com/dev/login](https://ctpoixww04.execute-api.us-east-1.amazonaws.com/dev/login) 
+* login[AWs API gateway Login](https://ctpoixww04.execute-api.us-east-1.amazonaws.com/dev/login) 
 
-POST - [https://ctpoixww04.execute-api.us-east-1.amazonaws.com/dev/login](https://ctpoixww04.execute-api.us-east-1.amazonaws.com/dev/login) [
-](https://ctpoixww04.execute-api.us-east-1.amazonaws.com/dev/login) POST - [https://ctpoixww04.execute-api.us-east-1.amazonaws.com/dev/identity](https://ctpoixww04.execute-api.us-east-1.amazonaws.com/dev/identity) [
-](https://ctpoixww04.execute-api.us-east-1.amazonaws.com/dev/identity) POST - [https://ctpoixww04.execute-api.us-east-1.amazonaws.com/dev/identity/{id}/group](https://ctpoixww04.execute-api.us-east-1.amazonaws.com/dev/identity/%7Bid%7D/group) [
-](https://ctpoixww04.execute-api.us-east-1.amazonaws.com/dev/identity/%7Bid%7D/group) GET - [https://ctpoixww04.execute-api.us-east-1.amazonaws.com/dev/session](https://ctpoixww04.execute-api.us-east-1.amazonaws.com/dev/session)
+POST - [https://ctpoixww04.execute-api.us-east-1.amazonaws.com/dev/identity](https://ctpoixww04.execute-api.us-east-1.amazonaws.com/dev/identity) 
+[](https://ctpoixww04.execute-api.us-east-1.amazonaws.com/dev/identity) 
+POST - [https://ctpoixww04.execute-api.us-east-1.amazonaws.com/dev/identity/{id}/group](https://ctpoixww04.execute-api.us-east-1.amazonaws.com/dev/identity/%7Bid%7D/group) 
+[](https://ctpoixww04.execute-api.us-east-1.amazonaws.com/dev/identity/%7Bid%7D/group) 
+
+GET - [https://ctpoixww04.execute-api.us-east-1.amazonaws.com/dev/session](https://ctpoixww04.execute-api.us-east-1.amazonaws.com/dev/session)
+
 
 Swagger Definition
 
+```
 ---swagger: &quot;2.0&quot;
 
 info:  version: &quot;2017-09-01T22:11:06Z&quot;
@@ -875,6 +870,7 @@ definitions:
  &quot;Current logged in User.&quot;
 
     title: &quot;Session&quot;
+```
 
 #### Sample Payloads
 
@@ -887,7 +883,7 @@ Make sure header content-type is set to _application/json_.
 _N.B. call the Composite Service sign up function to register your user id._
 
 #### User login
-
+```
 {
 
 &quot;id&quot;: &quot;246810&quot;,
@@ -905,6 +901,7 @@ Header
 Authorization:&lt;IdToken&gt;
 
 _no body_
+```
 
 ### 4.2.3 Paper Microservice
 
@@ -921,6 +918,7 @@ POST - [https://m4pss0w907.execute-api.us-east-1.amazonaws.com/dev/paper](https:
 
 #### Swagger Definition
 
+```
 ---swagger: &quot;2.0&quot;
 
 info:
@@ -1264,6 +1262,7 @@ securityDefinitions:
         format: &quot;date-time&quot;
 
         description: &quot;Record update date (read only).&quot;
+```
 
 ####     title: &quot;Paper&quot;
 Sample Payloads
@@ -1282,13 +1281,12 @@ The Registration Microservice allows a user to register to attend a paper.
 
 #### Endpoint URI&#39;s
 
-POST - [https://tsom3l8zzg.execute-api.us-east-1.amazonaws.com/dev/registration](https://tsom3l8zzg.execute-api.us-east-1.amazonaws.com/dev/registration) [
-](https://tsom3l8zzg.execute-api.us-east-1.amazonaws.com/dev/registration) GET - [https://tsom3l8zzg.execute-api.us-east-1.amazonaws.com/dev/registration/{id}](https://tsom3l8zzg.execute-api.us-east-1.amazonaws.com/dev/registration/%7Bid%7D) [
+POST - [https://tsom3l8zzg.execute-api.us-east-1.amazonaws.com/dev/registration](https://tsom3l8zzg.execute-api.us-east-1.amazonaws.com/dev/registration) [](https://tsom3l8zzg.execute-api.us-east-1.amazonaws.com/dev/registration) GET - [https://tsom3l8zzg.execute-api.us-east-1.amazonaws.com/dev/registration/{id}](https://tsom3l8zzg.execute-api.us-east-1.amazonaws.com/dev/registration/%7Bid%7D) [
 ](https://tsom3l8zzg.execute-api.us-east-1.amazonaws.com/dev/registration/%7Bid%7D) GET - [https://tsom3l8zzg.execute-api.us-east-1.amazonaws.com/dev/registration](https://tsom3l8zzg.execute-api.us-east-1.amazonaws.com/dev/registration) [
 ](https://tsom3l8zzg.execute-api.us-east-1.amazonaws.com/dev/registration) DELETE - [https://tsom3l8zzg.execute-api.us-east-1.amazonaws.com/dev/registration/{id}](https://tsom3l8zzg.execute-api.us-east-1.amazonaws.com/dev/registration/%7Bid%7D)
 
 #### Swagger Definition
-
+```
 ---
 
 swagger: &quot;2.0&quot;
@@ -1536,14 +1534,13 @@ definitions:
        description: &quot;Record update date (read only).&quot;
 
     title: &quot;Registration&quot;
+```
 
 #### Sample Payloads
 
 Make sure header content-type is set to _application/json_.
 
-Header
-
-Authorization:&lt;IdToken&gt;
+Header Authorization:&lt;IdToken&gt;
 
 #### Register course for a student
 
@@ -1560,7 +1557,7 @@ POST - [https://rcd471phrl.execute-api.us-east-1.amazonaws.com/dev/room](https:/
 ](https://rcd471phrl.execute-api.us-east-1.amazonaws.com/dev/room/%7Bid%7D) GET - [https://rcd471phrl.execute-api.us-east-1.amazonaws.com/dev/room](https://rcd471phrl.execute-api.us-east-1.amazonaws.com/dev/room)
 
 #### Swagger Definition
-
+```
 ---
 
 swagger:
@@ -1780,6 +1777,7 @@ definitions:
     items:
 
       $ref: &quot;#/definitions/Room&quot;
+```
 
 #### Sample Payloads
 
@@ -1792,7 +1790,7 @@ Header
 Authorization:&lt;IdToken&gt;
 
 #### Create a new room record
-
+```json
 {
 
   &quot;id&quot;: &quot;WT201&quot;,
@@ -1800,7 +1798,7 @@ Authorization:&lt;IdToken&gt;
   &quot;description&quot;: &quot;A class room in the WT building&quot;
 
 }
-
+```
 ### 4.2.6 User Microservice
 
 The User Microservice allows us to create/update/get/list a User from the Attendance application.
@@ -1815,7 +1813,7 @@ POST - [https://fahze41owc.execute-api.us-east-1.amazonaws.com/dev/user](https:/
 ](https://fahze41owc.execute-api.us-east-1.amazonaws.com/dev/user/%7Bid%7D) DELETE - [https://fahze41owc.execute-api.us-east-1.amazonaws.com/dev/user/{id}](https://fahze41owc.execute-api.us-east-1.amazonaws.com/dev/user/%7Bid%7D)
 
 #### Swagger Definition
-
+```
 ---
 
 swagger: &quot;2.0&quot;
@@ -2139,6 +2137,7 @@ definitions:
     items:
 
       $ref: &quot;#/definitions/User&quot;
+```
 
 #### Sample Payloads
 
@@ -2147,7 +2146,7 @@ Make sure header content-type is set to _application/json_.
 ##### HTTP GET
 
 #### List users ( **no** user id passed in URI)
-
+```
 [{
 
 &quot;id&quot;: &quot;102030&quot;
@@ -2181,9 +2180,9 @@ Make sure header content-type is set to _application/json_.
       &quot;updatedAt&quot;: &quot;2017-08-31T00:10:38.357Z&quot;},
 
          _etc …_]
-
+```
 #### Retrieve user (user id passed in URI)
-
+```
 {
 
  &quot;id&quot;: &quot;102030&quot;
@@ -2201,15 +2200,13 @@ Make sure header content-type is set to _application/json_.
       &quot;updatedAt&quot;: &quot;2017-08-31T00:10:38.357Z&quot;
 
 }
-
+```
 HTTP POST
 
-Header
-
-Authorization:&lt;IdToken&gt;
+Header Authorization:&lt;IdToken&gt;
 
 Request body with &quot;id&quot;
-
+```
 {
 
       &quot;id&quot;: &quot;10295765&quot;,
@@ -2233,9 +2230,10 @@ Request body no &quot;id&quot; (will be autogenerated)
       &quot;type&quot;: &quot;administrator&quot;
 
 }
+```
 
 Request body fail Scenario
-
+```
 {
 
     &quot;firstName&quot;: &quot;Arnold&quot;,
@@ -2245,6 +2243,7 @@ Request body fail Scenario
       &quot;type&quot;: &quot;trapeze artist&quot;
 
 }
+```
 
 HTTP PUT
 
