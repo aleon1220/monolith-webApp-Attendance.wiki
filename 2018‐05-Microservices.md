@@ -1,6 +1,6 @@
-# Created Microservices
+# Class Attendance Microservices
 
-### 1 Attendance Microservice
+## 1 Attendance Microservice
 
 The Attendance Microservice allows a user to register whether they will be present or absent from a paper.
 
@@ -266,7 +266,7 @@ definitions:
     type: "object"
     title: "Empty Schema"
 ```
-### 2 Identity Microservice
+## 2 Identity Microservice
 The Identity Microservice allows a user to login/logout/signup to the Attendance application.
 
 #### Endpoint URI&#39;s
@@ -533,7 +533,7 @@ Authorization:<IdToken>
 
 _no body_
 
-### 3 Paper Microservice
+## 3 Paper Microservice
 
 The Paper Microservice allows users to create, update, query and delete papers/courses.
 
@@ -753,11 +753,11 @@ Make sure header content-type is set to _application/json_
 
 _N.B. call the Composite Service **addPaper** function to register your new Class course_
 
-### Registration Microservice
+## Registration Microservice
 
 The Registration Microservice allows a user to register to attend a paper
 
-#### Endpoint URI's
+### Endpoint URI's
 
 **POST**
 - registration [https://tsom3l8zzg.execute-api.us-east-1.amazonaws.com/dev/registration](https://tsom3l8zzg.execute-api.us-east-1.amazonaws.com/dev/registration) 
@@ -918,7 +918,7 @@ Header Authorization:<IdToken>
 
 _N.B. call the Composite Service addRegistration()  function to register a student for a new course._
 
-### 5 Room Microservice
+## 5 Room Microservice
 
 The Room Microservice allows users to create and query classrooms.
 
@@ -1067,11 +1067,10 @@ Header Authorization:&lt;IdToken&gt;
 }
 ```
 
-### User Microservice
-
+## User Microservice
 The User Microservice allows us to create/update/get/list a User from the Attendance application
 
-#### Endpoint URI&#39;s
+### Endpoint URI&#39;s
 **POST**
 - user [https://fahze41owc.execute-api.us-east-1.amazonaws.com/dev/user](https://fahze41owc.execute-api.us-east-1.amazonaws.com/dev/user) [
 ](https://fahze41owc.execute-api.us-east-1.amazonaws.com/dev/user) 
