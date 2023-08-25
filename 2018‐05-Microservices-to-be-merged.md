@@ -1,4 +1,4 @@
-## 4.2 Overall Design
+## 4.2 Microservices Design
 
 The Attendance System makes use of five microservices. These are represented in figure 13.
 
