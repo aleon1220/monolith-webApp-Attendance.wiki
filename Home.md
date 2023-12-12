@@ -1,5 +1,6 @@
-# Modernized WebApp Wiki for the Java WebApp project AttendanceTrack
-Welcome to the AttendanceTrack wiki!
+# AttendanceTrack
+Welcome to the AttendanceTrack wiki! a Modernized WebApp Wiki for the Java WebApp project.
+
 App based on original work [multi-cloud-WebApp-Attendance](https://github.com/aleon1220/multi-cloud-WebApp-Attendance) 
 Auckland University of Technology for the Master's degree of Service Oriented Computing.
 
