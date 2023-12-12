@@ -1,4 +1,4 @@
-# AttendanceTrack
+# AttendanceTrack Introduction
 Welcome to the AttendanceTrack wiki! a Modernized WebApp Wiki for the Java WebApp project.
 
 App based on original work [multi-cloud-WebApp-Attendance](https://github.com/aleon1220/multi-cloud-WebApp-Attendance) 
