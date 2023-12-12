@@ -15,6 +15,17 @@
 | see all  reports | see absence report for semester |  see all reports                |             |   |
 | manually update attendance records |  | manually update attendance records |            |   |
 
+Development process
+Windows
+Linux
+
+Git Branching Strategy
+CI Build stage
+
+CD Deployment process
+
+Release Management strategy
+
 ## Admin Module
 * Enable students
 * Start Class Attendance
