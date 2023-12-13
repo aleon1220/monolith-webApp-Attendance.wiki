@@ -3,6 +3,13 @@ This wiki describes the system. Includes the complete software requirements, des
 
 The wiki is based on a class final project for the Masters degree of Service oriented computing in Auckland University of technology AUT. The report gives the implementation details of a composite web service that uses orchestration across several web services to mark the class attendance.
 
+Mulesoft repo:
+[GitHub Repo Integration project](https://github.com/aleon1220/ESB-Mulesoft-InvokingAWS-APIGateway)
+project used MuleSoft and some microservices communication techniques
+
+![integration 2 AWS](https://imgur.com/cbgLjt3.jpg)
+
+
 ## 1.1 Purpose and Motivation
 Developed to replace the manual attendance system, making it more secure and reliable. 
 
