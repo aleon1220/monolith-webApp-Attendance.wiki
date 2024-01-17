@@ -66,3 +66,25 @@ Implement role-based access control to ensure that only authorized users, such a
 Coding practices, vulnerability scanning tools, and incident response procedures.
 
 ## CI/CD Process planning
+
+
+* Login to LDAP
+* Generate QR code and attendance number for a specific class
+* Provide one-time authentication code for students to log their class attendance. 
+* Time Limit for Confirmation: It is mandatory for the students to confirm their attendance within a 1-minute timeframe from entering the code
+* Mark attendance in a Non SQL DB
+* Generate Reports related to attendance and classes
+* Application must be responsive and accessible via PC, Laptop, Tablet and mobile devices
+
+# Development process
+
+Git Branching Strategy
+CI Build stage
+
+CD Deployment process
+
+## Windows development process
+* leverage WSL
+* try IntelliJ
+
+## Linux development process
