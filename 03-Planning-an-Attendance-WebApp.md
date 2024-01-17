@@ -1,13 +1,19 @@
 # Analysis Phase
 
 # Planning Phase
- 
+
+## goals and security
+This involves identifying the security risks and vulnerabilities that your application might face, and setting goals for how you will mitigate them.
+
+### Conduct threat modeling
+This is a proactive process of identifying and understanding potential threats to your system, so you can take steps to prevent them.
+
 ## Software Requirements
 
 ### Use Cases
-| Lecturer | Student | University Staff | Application |   |
+| Lecturer | Student | University Staff | Application | Factual Implementation  |
 |----------|---------|------------------|-------------|---|
-| generate class attendance | register attendance | Load Semester classes | create one time code |   |
+| generate class attendance | register attendance | Load Period classes | create one time QR code |   |
 | see all  reports | see absence report for semester |  see all reports                |             |   |
 | manually update attendance records |  | manually update attendance records |            |   |
 
@@ -53,3 +59,10 @@ Implement role-based access control to ensure that only authorized users, such a
 * test locally with docker compose
 * deploy to Azure cloud Compute VM with docker compose
 * write the IaaC module for the App, User directory and No SQL DB
+
+## Plan the development and deployment processes
+## Development process
+### Establish security standards and guidelines
+Coding practices, vulnerability scanning tools, and incident response procedures.
+
+## CI/CD Process planning
