@@ -79,10 +79,90 @@ GitHub Version control system is used to manage code changes.
 * IDE VSCode and IntelliJ
 
 #### Linux development process
-
+* vsCode with integrated terminal
+* run scripts to create and run the docker container with local changes
+* run fully automated testing in java with gradle
 
 ## Testing:
 Automated testing ensures the quality and functionality of the code.
+
+### Test cases
+mapping requirements with the test cases
+
+#### General Functionality:
+
+##### User Login:
+- Login with valid credentials for different user roles (student, lecturer, admin).
+- Attempt login with invalid credentials.
+- Logout functionality.
+
+##### Responsive Design:
+Test website layout and functionality on different devices and screen sizes.
+Ensure optimal user experience across various platforms.
+
+##### User Interface:
+Test navigation between different screens and features.
+Validate UI elements are displayed correctly and function as expected.
+
+#### Marking Attendance:
+
+##### Student:
+Mark attendance live within 30 seconds using a unique code.
+Verify time limit enforcement for attendance marking.
+Attempt marking attendance with an invalid code.
+
+##### Lecturer:
+Start session/class attendance.
+Verify attendance is recorded for registered students.
+Manually update attendance records if needed.
+
+#### Reports and Attendance Tracking:
+##### Lecturer and admin staff
+View attendance reports for specific classes and time periods.
+Verify reports include accurate attendance data.
+Download reports in different formats (e.g., PDF, CSV).
+
+##### Student:
+View individual attendance records.
+Verify accuracy of personal attendance data.
+
+#### Absence Management:
+
+##### System:
+Identify and flag absent students automatically.
+Send automated email and SMS notifications to absent students for confirmation.
+Trigger follow-up process for unconfirmed absences.
+
+##### Student:
+Receive and respond to attendance confirmation notifications.
+Provide reasons for absence with supporting documents.
+Submit absence explanations and documents.
+
+#### Admin Module:
+
+##### Admin:
+Enable and manage student accounts.
+List and manage registered lecturers.
+Configure notification settings for attendance confirmation and reminders.
+View comprehensive attendance reports and data across all classes.
+
+#### Role-Based Access Control:
+
+##### System:
+Verify only authorized users can access specific features based on their roles.
+Restrict unauthorized access attempts to sensitive functionalities.
+
+#### Performance Testing:
+Test application performance under various loads and user concurrency.
+Ensure response times are acceptable and application remains stable.
+
+#### Security Testing:
+Conduct security tests to identify vulnerabilities and potential security risks.
+Implement necessary security measures to protect user data and system integrity.
+
+#### Integration Testing:
+Test integration between the webapp and other systems it interacts with LDAP, NoSQL database, any external party
+Ensure data exchange and communication functions smoothly.
 
 ## Release Management strategy
 ### Git Branching Strategy
@@ -106,8 +186,5 @@ Detect and address issues in real-time.
 ### Incident response procedures
 
 ## Feedback:
-
 Collect feedback from users and stakeholders.
 Use feedback to improve future development cycles.
-
-
