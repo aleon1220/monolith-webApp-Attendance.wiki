@@ -1,15 +1,16 @@
 # SDLC Phases 
-The Software engineering lifecycle phases are defined for the attendance app. A focus is given in DevSecOps and SRE as it will become a SaaS product. This page presents a high level view of the DevSecOps stages. The next page includes the detailed aspects of the DevSecOps lifecycle.
+The Software engineering lifecycle phases are defined for the class attendance app. A focus is given in DevSecOps and SRE. 
+The goals is to make the app a SaaS product. This page presents a high level view of the DevSecOps stages. The next page includes the detailed aspects of the DevSecOps lifecycle.
 
 ```mermaid
 graph TD
-    A[Planning] -->|Define goals and requirements| B[Development]
-    B -->|Write code and build applications| C[Testing]
+    A[Planning] -->|Define goals requirements| B[Development]
+    B -->|Write code build applications| C[Testing]
     C -->|Automated testing and CI| D[Integration]
     D -->|Code integration and CI| E[Deployment]
     E -->|Automated deployment and CD| F[Monitoring]
     F -->|Continuous monitoring| G[Feedback]
-    G -->|Collect feedback and improve| A
+    G -->|Collect feedback execute improvements| A
 ```
 
 ## Planning:
@@ -17,19 +18,77 @@ graph TD
 Define the goals and requirements of the project.
 Plan the development and deployment processes.
 
+### Goals
+1. A responsive webapp to mark attendance of classes and mandatory training sessions
+2. Automate session/class report generation
+3. Automate process of following up with student when absent
+
+### Software Requirements
+
+#### Use Cases
+| Lecturer | Student | Admin Staff | Application | Factual Implementation  |
+|----------|---------|------------------|-------------|---|
+| generate class attendance | register attendance | Obtain report attendance after each class | Screen that allows students to mark attendance live with a timer under 30 seconds and an unique code |   |
+| see  reports | see absence report |  see all reports |   |  |
+| manually update attendance records |  | manually update attendance records |            |   |
+| get notified about absent students | get notification of failure to attend | trigger process of following up to understand class absence |            | Screen with mini-process view follow-up  |
+
+#### Admin Module
+* Enable students
+* Start Class Attendance
+* List Professors
+* Confirmation notifications via email and SMS
+* The system could send notifications to students as a reminder to confirm their attendance within the specified timeframe.
+* Notifications could also be sent to students who haven't confirmed attendance after a certain period to ensure they are aware of their status
+
+#### Attendance Tracking and Reporting
+* The system should maintain a record of attendance data for each class and each student
+* The system should generate attendance reports for lecturers and administrative staff to review and analyze attendance patterns.
+* The system should present a screen to handle Absence Management. Absent students will be followed up. students to provide reasons for their absence, along with supporting documents if necessary. There must be a valid reason on failure to attend the class.
+
+#### Role-Based Access Control
+
+Implement role-based access control to ensure that only authorized users, such as lecturers and administrative staff, have access to certain features and functionalities.
+
 ## Development:
 
-Developers write code and build applications.
-Version control systems are used to manage code changes.
+CI/CD pipelines for code and build applications.
+GitHub Version control system is used to manage code changes.
+
+* Emphasize TDD Test Driven development testing paradigm in java: code the system requirements described in this page.
+* Document smoke testing of the system
+* Test locally with docker compose
+* Deploy to Azure cloud Compute VM with docker compose
+* Write the IaaC module for the App, User directory and No SQL DB
+* Generate QR code and attendance number for a specific class
+* Provide one-time authentication code for students to log their class attendance. 
+* Time Limit for Confirmation: It is mandatory for the students to confirm their attendance within a 1-minute timeframe from entering the code
+* Mark attendance in a Non SQL DB
+* Generate Reports related to attendance and classes
+* Application must be responsive and accessible via PC, Laptop, Tablet and mobile devices
+
+### security standards and guidelines
+- vulnerability scanning tools
+
+### Coding practices
+
+### Local Development
+
+#### Windows development process
+* leverage WSL
+* IDE VSCode and IntelliJ
+
+#### Linux development process
+
 
 ## Testing:
 Automated testing ensures the quality and functionality of the code.
 
 ## Release Management strategy
 ### Git Branching Strategy
-
 Automated deployment tools deploy the application to different environments.
 Continuous Deployment (CD) automates the release process.
+
 ### CI
 Continuous Integration (CI) tools automate the testing process.
 Integration:
@@ -37,12 +96,14 @@ Integration:
 Code changes are integrated into a shared repository.
 CI tools automatically build and test the integrated code.
 
-### Deployment:
+### Deployment processes
 
 ## Monitoring:
 
 Continuous monitoring of application performance and infrastructure.
 Detect and address issues in real-time.
+
+### Incident response procedures
 
 ## Feedback:
 
