@@ -1,10 +1,13 @@
-## 4.3 Mobile Application Design
+## 4.3 Application Design
 
-The Mobile Web Application is a simple application that allows a student to log on to their account, view the courses their taking and mark whether they&#39;ll be attending or absent for that day.
+simple sitemap view
 
 ![siteMap](images/2018/05/sitemap.png)
 
 _Figure 18: Sitemap for Mobile Web Application of the system_
+
+### Mobile compatibility
+where possible the focus on mobile compatibility was added
 
 ### 4.3.1 Login Screen
 

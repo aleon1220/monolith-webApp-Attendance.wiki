@@ -1,3 +1,6 @@
+# Attendance Application
+Contains the main functionality, Admin Module and web responsive design for mobile usage
+
 ## 4.4 Admin Web Application Design
 
 ### 4.4.1 Overview

@@ -3,6 +3,29 @@ This wiki describes the system. Includes the complete software requirements, des
 
 The wiki is based on a class final project for the Masters degree of Service oriented computing in Auckland University of technology AUT. The report gives the implementation details of a composite web service that uses orchestration across several web services to mark the class attendance.
 
+Mulesoft repo:
+[GitHub Repo Integration project](https://github.com/aleon1220/ESB-Mulesoft-InvokingAWS-APIGateway)
+project used MuleSoft and some microservices communication techniques
+
+## Architecture 2017
+For the architecture i used Visio
+image is uploaded to my personal account in www.imgur.com
+![Multi Cloud architecture](https://imgur.com/LDVqx71.jpg)
+
+## 2018 wiki creation
+![integration 2 AWS](https://imgur.com/cbgLjt3.jpg)
+
+## 2024 review of architecture
+I missed that some of my colleagues were working on their own creating a full AWS infrastructure. I re-created the infrastructure architecture based on documentation from this wiki and copies I kept in my GDrive.
+
+![image](https://github.com/aleon1220/multi-cloud-WebApp-Attendance/assets/2084646/a020470e-9154-4528-a57f-ed7b1b2bc405)
+
+
+### 2018-Attendance WebApp high level Architecture
+
+
+
+
 ## 1.1 Purpose and Motivation
 Developed to replace the manual attendance system, making it more secure and reliable. 
 
