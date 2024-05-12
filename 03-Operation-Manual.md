@@ -25,9 +25,27 @@ The AttendTrack interface consists of:
     * The footer also provides "Go Back" functionality for navigating within the application.
 
 ## 4. Reporting
+📊
+1. **Individual Student Attendance Report**:
+   - Displays attendance records for a specific student over a defined period (e.g., week, month, semester).
+   - Includes days attended, days absent, and reasons for absences (if provided).
 
+2. **Class Attendance Summary Report**:
+   - Provides a high-level overview of attendance for a specific class within a chosen timeframe.
+   - Summarizes total enrolled students, average attendance percentage, and attendance status breakdown (present, absent, late).
 
+3. **Attendance Summary Report:**
+   - Provides an overview of attendance data for a specific class or course.
+   - Includes total attendance percentage, average attendance, and any notable trends (e.g., spikes or drops).
+   - Can be generated for a specific date range (e.g., weekly, monthly).
 
+4. **Comparative Attendance Report**:
+   - Compares attendance data across multiple classes or cohorts.
+   - Helps educators analyze trends, identify consistently high or low attendance classes, and assess teaching methods.
+
+5. **Absence Reason Report**:
+   - Categorizes absences by reason (e.g., illness, family emergency, excused absence).
+   - Aids in identifying underlying issues affecting student attendance (e.g., hygiene awareness campaigns).
 
 ## 5. Troubleshooting
 
