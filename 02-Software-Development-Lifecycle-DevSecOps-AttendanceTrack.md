@@ -182,6 +182,16 @@ Ensure data exchange and communication functions smoothly.
 Automated deployment tools deploy the application to different environments.
 Continuous Deployment (CD) automates the release process.
 
+### Versioning
+gradle tracks the webapp version. 
+
+use git tags and semantic versioning to manage the composite app version
+
+1. Installation process: project a Java project JEE. Import in any IDE and build with gradle or maven. Build docker image and run
+2. Software dependencies: dependencies are described in the gradle file
+3. Latest releases by using git tags
+4. API references. API docs
+
 ### CI
 Continuous Integration (CI) tools automate the testing process.
 Integration:
